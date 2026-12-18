@@ -22,6 +22,7 @@ def main() -> None:
     ap.add_argument("--limit", type=int, default=0)
     ap.add_argument("--max-tokens", type=int, default=220)
     ap.add_argument("--start", type=int, default=0)
+    ap.add_argument("--adapter-path", default=None)
     args = ap.parse_args()
 
     import os
@@ -36,7 +37,8 @@ def main() -> None:
     else:
         rows = rows[args.start:]
 
-    model, tok = load(args.model)
+    loaded = load(args.model, adapter_path=args.adapter_path)
+    model, tok = loaded[0], loaded[1]
     sampler = make_sampler(temp=0.0)
     t0 = time.time()
     with open(args.out, "a", encoding="utf-8") as f:

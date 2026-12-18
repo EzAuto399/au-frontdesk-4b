@@ -1,0 +1,36 @@
+# mlx_lm.lora config — 4-bit QLoRA on Qwen3-4B-Instruct-2507
+# 1,200 train rows, batch 1 -> 1,200 iters/epoch; 2,400 iters = 2 epochs
+# Light settings after a 24 GB / swap-bound host: 16 LoRA layers + grad checkpoint
+model: models/qwen3-4b-instruct-2507-4bit
+fine_tune_type: lora
+train: true
+data: data/mlx
+seed: 42
+num_layers: 16
+grad_checkpoint: true
+lora_parameters:
+  keys:
+    - self_attn.q_proj
+    - self_attn.k_proj
+    - self_attn.v_proj
+    - self_attn.o_proj
+    - mlp.gate_proj
+    - mlp.up_proj
+    - mlp.down_proj
+  rank: 16
+  scale: 32.0
+  dropout: 0.0
+batch_size: 1
+iters: 2400
+learning_rate: 1e-5
+lr_schedule:
+  name: cosine_decay
+  arguments: [1e-5, 2400]
+  warmup: 240
+mask_prompt: true
+max_seq_length: 512
+val_batches: 50
+steps_per_report: 50
+steps_per_eval: 400
+save_every: 400
+adapter_path: adapters
