@@ -3,6 +3,11 @@
 Scored with direct escalation checks (`escalate_phone` + `escalate_no_booking_link`).
 Note: `data/eval.jsonl` matches `data/mlx/valid.jsonl` (synthetic validation split from the same generator as train).
 
+| Set | Base Qwen3-4B | Qwen3.5-4B zero-shot | + LoRA (tuned) |
+|---|---|---|---|
+| Synthetic validation (all 200) | 82.5% | 82.5% | **96.0%** |
+| Hand-written probes (26) | 61.5% | 76.9% | **96.2%** |
+
 ## Automated rule checks (including direct escalation checks)
 
 | Set | Base all-checks pass | Tuned all-checks pass |

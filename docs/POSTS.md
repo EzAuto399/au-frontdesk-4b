@@ -24,6 +24,7 @@ Output = one plain reply draft for a human to approve. Rules stay in the prompt,
 • Hand-written probes (26): 61.5% → 96.2%
 • Direct escalation (29 val rows): 31.0% → 72.4% (probes: 0/6 → 6/6)
 • Chinese enquiries (15): 0/15 → 14/15
+• Qwen3.5-4B zero-shot (same prompt): 82.5% val / 76.9% probes — newer base alone doesn't close the gap
 
 4/ What broke (and why I'm sharing it):
 
@@ -50,6 +51,7 @@ Audited automated results (same prompt, greedy decoding, direct escalation check
 • Hand-written probes (26 unseen messages): 61.5% → 96.2%
 • Direct escalation (phone included, no booking link): 31.0% → 72.4% on validation (0/6 → 6/6 on probes)
 • Chinese enquiries: 0/15 → 14/15 (base replied to every Chinese message in English)
+• Qwen3.5-4B zero-shot, same prompt: 82.5% validation, 76.9% probes, 65.5% escalation, 2/15 Chinese — a newer base alone doesn't close the gap
 
 What our pre-promotion audit caught (and what v0.2 fixes):
 • Template collapse: 2 epochs on rigid Python templates hurt empathy/naturalness on English complaints and emergencies compared to base

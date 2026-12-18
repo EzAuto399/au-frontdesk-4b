@@ -23,6 +23,8 @@ A 4B open-weights reply model for Australian small businesses. Give it a `COMPAN
 | Direct escalation check — probes (6 escalate rows: phone & no link) | 0.0% (0/6) | **100.0% (6/6)** |
 | Chinese enquiries (15 of 200 validation rows) | 0.0% (0/15) | **93.3% (14/15)** |
 
+**Zero-shot rival (same prompt, greedy, thinking off):** `Qwen3.5-4B` (8-bit) — validation **82.5%** (165/200), hand probes **76.9%** (20/26), direct escalation 65.5% (19/29), Chinese 2/15. A newer base model on its own does not close the gap: the LoRA is +19.2 pts on probes over the rival.
+
 ![benchmark](docs/benchmark.png)
 
 Language breakdown on the 26 hand-written probes (all checks, including direct escalation):

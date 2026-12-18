@@ -44,7 +44,10 @@ def main() -> None:
     with open(args.out, "a", encoding="utf-8") as f:
         for i, r in enumerate(rows):
             msgs = r["messages"][:2]  # system + user only
-            prompt = tok.apply_chat_template(msgs, add_generation_prompt=True)
+            try:
+                prompt = tok.apply_chat_template(msgs, add_generation_prompt=True, enable_thinking=False)
+            except Exception:
+                prompt = tok.apply_chat_template(msgs, add_generation_prompt=True)
             out = generate(model, tok, prompt=prompt, max_tokens=args.max_tokens, sampler=sampler, verbose=False)
             f.write(json.dumps({"id": r["id"], "pred": out.strip()}, ensure_ascii=False) + "\n")
             f.flush()

@@ -24,6 +24,8 @@ Every metric below uses `scripts/score_predictions.py` with **direct escalation 
 
 ![benchmark](docs/benchmark.png)
 
+**Zero-shot rival (same prompt, greedy, thinking off):** `Qwen3.5-4B` (8-bit, Apache-2.0) — validation 82.5% (165/200), hand probes 76.9% (20/26), direct escalation 65.5% (19/29), Chinese 2/15. A newer base on its own does not close the gap: the LoRA is +19.2 pts on probes over the rival.
+
 ## Task (v0.1)
 
 Input — one prompt built from:
