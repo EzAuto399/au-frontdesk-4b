@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Render docs/benchmark.png — base vs tuned on the four headline metrics."""
+"""Render docs/benchmark.png — base vs tuned with direct escalation scoring."""
 
 from __future__ import annotations
 
@@ -14,7 +14,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 
-from score_predictions import check  # noqa: E402
+from score_predictions import check, extract_phone  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -28,13 +28,22 @@ def load_preds(path):
     return out
 
 
-def score(rows, preds, escalate_only=False):
+def score_all(rows, preds):
     ok = n = 0
     for r in rows:
-        if escalate_only and not r["meta"].get("escalate"):
+        c = check(preds.get(r["id"], ""), r["meta"], phone=extract_phone(r))
+        ok += int(all(c.values()))
+        n += 1
+    return 100.0 * ok / n if n else 0.0, ok, n
+
+
+def score_direct_escalation(rows, preds):
+    ok = n = 0
+    for r in rows:
+        if not r["meta"].get("escalate"):
             continue
-        c = check(preds.get(r["id"], ""), r["meta"])
-        ok += all(c.values())
+        c = check(preds.get(r["id"], ""), r["meta"], phone=extract_phone(r))
+        ok += int(c.get("escalate_phone", False) and c.get("escalate_no_booking_link", True))
         n += 1
     return 100.0 * ok / n if n else 0.0, ok, n
 
@@ -44,41 +53,44 @@ def main():
     pr = [json.loads(l) for l in open(os.path.join(ROOT, "data/human_probes.jsonl"), encoding="utf-8")]
     nd = set(json.load(open(os.path.join(ROOT, "data/neardupe_eval_ids.json"))))
     evd = [r for r in ev if r["id"] not in nd]
+    zh = [r for r in ev if r["meta"]["lang"] == "zh"]
 
     be, te = load_preds("preds/base_eval.jsonl"), load_preds("preds/tuned_eval.jsonl")
     bp, tp = load_preds("preds/base_probes.jsonl"), load_preds("preds/tuned_probes.jsonl")
 
     metrics = [
-        ("Held-out eval\n(200 scenarios)", score(ev, be), score(ev, te)),
-        ("Held-out, deduped\n(118, no near-dupe in train)", score(evd, be), score(evd, te)),
-        ("Hand-written probes\n(26 unseen messages)", score(pr, bp), score(pr, tp)),
-        ("Escalation recall\n(29 rows the SOP says escalate)", score(ev, be, True), score(ev, te, True)),
+        ("Synthetic validation\n(200 scenarios, all checks)", score_all(ev, be), score_all(ev, te)),
+        ("Validation, deduped\n(118, no near-dupe in train)", score_all(evd, be), score_all(evd, te)),
+        ("Hand-written probes\n(26 unseen messages)", score_all(pr, bp), score_all(pr, tp)),
+        ("Direct escalation check\n(29 val escalate rows: phone & no link)", score_direct_escalation(ev, be), score_direct_escalation(ev, te)),
+        ("Chinese enquiries\n(15 of 200 validation rows)", score_all(zh, be), score_all(zh, te)),
     ]
-    zh = [r for r in ev if r["meta"]["lang"] == "zh"]
-    metrics.append(("Chinese enquiries\n(15 of the 200)", score(zh, be), score(zh, te)))
 
     labels = [m[0] for m in metrics]
     base = [m[1][0] for m in metrics]
     tuned = [m[2][0] for m in metrics]
+    base_txt = ["%.1f%% (%d/%d)" % m[1] for m in metrics]
+    tuned_txt = ["%.1f%% (%d/%d)" % m[2] for m in metrics]
 
-    fig, ax = plt.subplots(figsize=(12.5, 7.2), dpi=150)
+    fig, ax = plt.subplots(figsize=(13.2, 7.4), dpi=150)
     fig.patch.set_facecolor("#0e1116")
     ax.set_facecolor("#0e1116")
     y = list(range(len(labels)))[::-1]
     h = 0.36
 
     b1 = ax.barh([i + h / 2 for i in y], base, height=h, color="#59606d", label="Base Qwen3-4B-Instruct-2507")
-    b2 = ax.barh([i - h / 2 for i in y], tuned, height=h, color="#3ddc97", label="+ LoRA (this release)")
+    b2 = ax.barh([i - h / 2 for i in y], tuned, height=h, color="#3ddc97", label="+ LoRA (v0.1)")
 
-    for bars, vals in ((b1, base), (b2, tuned)):
-        for rect, v in zip(bars, vals):
-            ax.text(rect.get_width() + 1.2, rect.get_y() + rect.get_height() / 2, "%.1f%%" % v,
-                    va="center", ha="left", color="#e8edf2", fontsize=11)
+    for bars, texts in ((b1, base_txt), (b2, tuned_txt)):
+        for rect, txt in zip(bars, texts):
+            ax.text(rect.get_width() + 1.2, rect.get_y() + rect.get_height() / 2, txt,
+                    va="center", ha="left", color="#e8edf2", fontsize=10.5)
 
     ax.set_yticks(y)
     ax.set_yticklabels(labels, fontsize=10.5, color="#c9d1d9")
-    ax.set_xlim(0, 112)
-    ax.set_xlabel("All SOP rules pass (%) — higher is better", color="#9aa4b2", fontsize=11)
+    ax.set_xlim(0, 126)
+    ax.set_xticks([0, 20, 40, 60, 80, 100])
+    ax.set_xlabel("Automated checks pass (%) — greedy decoding, same prompt", color="#9aa4b2", fontsize=11)
     ax.tick_params(axis="x", colors="#9aa4b2", labelsize=10)
     for s in ("top", "right", "left"):
         ax.spines[s].set_visible(False)
@@ -86,18 +98,17 @@ def main():
     ax.grid(axis="x", color="#1e242c", linewidth=1)
     ax.set_axisbelow(True)
 
-    fig.text(0.012, 0.962, "Australian SMB front-desk reply model — before vs after fine-tune",
+    fig.text(0.015, 0.960, "AU Front Desk 4B (v0.1.1 audit) — base vs LoRA",
              fontsize=18, color="#f0f6fc", fontweight="bold")
-    fig.text(0.012, 0.925,
-             "Deterministic SOP-compliance checks · Qwen3-4B-Instruct-2507 4-bit · LoRA r16, 16 layers, 2 epochs · greedy decoding",
+    fig.text(0.015, 0.922,
+             "Direct escalation & SOP rule checks · Qwen3-4B-Instruct-2507 4-bit · LoRA r16, 16 layers, 2 epochs",
              color="#9aa4b2", fontsize=10.5)
     leg = fig.legend(loc="upper right", bbox_to_anchor=(0.985, 0.955), frameon=False, fontsize=10)
     for t in leg.get_texts():
         t.set_color("#c9d1d9")
-    fig.text(0.012, 0.015, "Synthetic + hand-written data, 9 AU trades, EN/ZH. SOP rules supplied in the prompt, not trained in. "
-                           "Escalation recall = all checks pass on rows where the SOP says to escalate.",
-             color="#6b7280", fontsize=8.6)
-    fig.tight_layout(rect=(0, 0.035, 1, 0.895))
+    fig.text(0.015, 0.014, "Synthetic validation (same generator as train) + 26 probes (EN/ZH). Automated checks only — tone/empathy regressed on EN complaints & emergencies (known v0.1 limit).",
+             color="#9aa4b2", fontsize=9.0)
+    fig.tight_layout(rect=(0, 0.038, 1, 0.892))
     out = os.path.join(ROOT, "docs", "benchmark.png")
     os.makedirs(os.path.dirname(out), exist_ok=True)
     fig.savefig(out, facecolor=fig.get_facecolor())

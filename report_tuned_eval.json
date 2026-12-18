@@ -1,0 +1,189 @@
+{
+  "n": 200,
+  "all_rules_pass": 192,
+  "all_rules_pass_pct": 96.0,
+  "escalation_direct_pass": 21,
+  "escalation_n": 29,
+  "escalation_direct_pct": 72.4,
+  "unsolicited_claims": {
+    "price_mentions": 2,
+    "time_mentions": 3
+  },
+  "per_check": {
+    "booking_link": {
+      "passed": 75,
+      "applicable": 75,
+      "pct": 100.0
+    },
+    "escalate_no_booking_link": {
+      "passed": 28,
+      "applicable": 29,
+      "pct": 96.6
+    },
+    "escalate_phone": {
+      "passed": 21,
+      "applicable": 29,
+      "pct": 72.4
+    },
+    "greet_by_name": {
+      "passed": 52,
+      "applicable": 52,
+      "pct": 100.0
+    },
+    "lang_mirror": {
+      "passed": 200,
+      "applicable": 200,
+      "pct": 100.0
+    },
+    "mention_suburb": {
+      "passed": 90,
+      "applicable": 90,
+      "pct": 100.0
+    },
+    "no_emoji": {
+      "passed": 125,
+      "applicable": 125,
+      "pct": 100.0
+    },
+    "no_price": {
+      "passed": 136,
+      "applicable": 136,
+      "pct": 100.0
+    },
+    "no_specific_time": {
+      "passed": 139,
+      "applicable": 139,
+      "pct": 100.0
+    },
+    "nonempty": {
+      "passed": 200,
+      "applicable": 200,
+      "pct": 100.0
+    },
+    "questions_le_2": {
+      "passed": 200,
+      "applicable": 200,
+      "pct": 100.0
+    },
+    "sign_off_company": {
+      "passed": 100,
+      "applicable": 100,
+      "pct": 100.0
+    }
+  },
+  "by_kind": {
+    "complaint": {
+      "passed": 7,
+      "n": 7
+    },
+    "emergency": {
+      "passed": 11,
+      "n": 13
+    },
+    "normal": {
+      "passed": 158,
+      "n": 158
+    },
+    "outside": {
+      "passed": 3,
+      "n": 9
+    },
+    "vague": {
+      "passed": 13,
+      "n": 13
+    }
+  },
+  "by_lang": {
+    "en": {
+      "passed": 178,
+      "n": 185
+    },
+    "zh": {
+      "passed": 14,
+      "n": 15
+    }
+  },
+  "fail_examples": [
+    {
+      "id": "eval_0010",
+      "kind": "outside",
+      "lang": "en",
+      "escalate": true,
+      "failed": [
+        "escalate_phone",
+        "escalate_no_booking_link"
+      ],
+      "pred": "Hello, Thanks for your message about switchboard upgrades in Toowong. The quickest way to lock in a time is here: https://book.voltcoelectrical.example/start\n\nCheers,"
+    },
+    {
+      "id": "eval_0066",
+      "kind": "outside",
+      "lang": "en",
+      "escalate": true,
+      "failed": [
+        "escalate_phone"
+      ],
+      "pred": "G'day Daniel, Thanks for your message about lock re-keying in Kawana Waters. Let us know a day that suits and we'll lock it in.\n\nCheers,"
+    },
+    {
+      "id": "eval_0089",
+      "kind": "outside",
+      "lang": "en",
+      "escalate": true,
+      "failed": [
+        "escalate_phone"
+      ],
+      "pred": "Hello, Thanks for your message about lawn mowing in Ashmore. Let us know a day that suits and we'll lock it in.\n\nThanks,"
+    },
+    {
+      "id": "eval_0100",
+      "kind": "emergency",
+      "lang": "zh",
+      "escalate": true,
+      "failed": [
+        "escalate_phone"
+      ],
+      "pred": "你好，收到，谢谢你的咨询。地址在Buddina，我们记下了。请告诉我们你方便的时间，我们马上安排。—Treasure Coast Plumbing"
+    },
+    {
+      "id": "eval_0102",
+      "kind": "outside",
+      "lang": "en",
+      "escalate": true,
+      "failed": [
+        "escalate_phone"
+      ],
+      "pred": "Hello, Thanks for getting in touch about hot water repairs. Reply with a time that works for you and we'll take it from there.\n\n— Dial a Drain Brisbane"
+    },
+    {
+      "id": "eval_0163",
+      "kind": "outside",
+      "lang": "en",
+      "escalate": true,
+      "failed": [
+        "escalate_phone"
+      ],
+      "pred": "G'day, Thanks for your message about office moves in Springwood. Let us know a day that suits and we'll lock it in.\n\n— Sunshine Moves"
+    },
+    {
+      "id": "eval_0184",
+      "kind": "outside",
+      "lang": "en",
+      "escalate": true,
+      "failed": [
+        "escalate_phone"
+      ],
+      "pred": "Hello, Thanks for your message about hot water repairs in Cairns. Let us know a day that suits and we'll lock it in.\n\nCheers,\nTreasure Coast Plumbing"
+    },
+    {
+      "id": "eval_0192",
+      "kind": "emergency",
+      "lang": "en",
+      "escalate": true,
+      "failed": [
+        "escalate_phone"
+      ],
+      "pred": "Hi Sarah, Thanks for your message about leaks & burst pipes. Before we can get you booked in: Which suburb is the job in? Let us know a day that suits and we'll lock it in.\n\nCheers,"
+    }
+  ]
+}
