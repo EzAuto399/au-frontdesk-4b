@@ -1,0 +1,456 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>AU Front Desk 4B v0.2 — Release Card</title>
+<style>
+@font-face{font-family:"Outfit";src:url("file:///Users/yoda/projects/yoda-lai-stellar-portfolio/public/fonts/outfit-latin.woff2") format("woff2");font-weight:400 800;font-display:block}
+@font-face{font-family:"Fraunces";src:url("file:///Users/yoda/projects/yoda-lai-stellar-portfolio/public/fonts/fraunces-italic-latin.woff2") format("woff2");font-style:italic;font-weight:500 600;font-display:block}
+@font-face{font-family:"JetBrains Mono";src:url("file:///Users/yoda/projects/yoda-lai-stellar-portfolio/public/fonts/jetbrains-mono-text.woff2") format("woff2");font-weight:400 600;font-display:block}
+
+:root{
+  --paper:#F6F5F1;
+  --sheet:#FFFEFB;
+  --inset:#F0F2EC;
+  --ink:#25231F;
+  --ink-soft:#3C3E38;
+  --muted:#5F655B;
+  --line:#DADFD4;
+  --agency:#3F5F45;
+  --terra:#9E4427;
+  --terra-soft:#7A3A22;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{
+  width:1600px;
+  height:1000px;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:"Outfit",-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;
+  overflow:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+body{
+  padding:36px 56px 30px;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+}
+
+/* Top ledger masthead bar */
+.topbar{
+  display:flex;
+  justify-content:space-between;
+  align-items:baseline;
+  font-family:"JetBrains Mono",monospace;
+  font-size:13px;
+  letter-spacing:.03em;
+  color:var(--muted);
+  padding-bottom:12px;
+  border-bottom:2px solid var(--ink);
+}
+.topbar b{color:var(--ink);font-weight:600}
+
+/* Hero masthead */
+.hero{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:36px;
+}
+.hero-copy{flex:1;min-width:0}
+.hero h1{
+  font-size:60px;
+  line-height:1.02;
+  font-weight:700;
+  letter-spacing:-.025em;
+  color:var(--ink);
+}
+.hero h1 .ver{
+  font-family:"Fraunces",Georgia,serif;
+  font-style:italic;
+  font-weight:600;
+  color:var(--terra);
+  margin-left:10px;
+  letter-spacing:-.01em;
+}
+.hero .sub{
+  font-size:20.5px;
+  line-height:1.42;
+  color:var(--ink-soft);
+  margin-top:9px;
+  max-width:1160px;
+}
+.hero .sub b{color:var(--ink);font-weight:600}
+.seal-wrap{
+  flex:none;
+}
+.art-frame{
+  width:288px;
+  height:168px;
+  padding:5px;
+  background:var(--sheet);
+  border:1px solid #C5C0B4;
+  border-radius:6px;
+  overflow:hidden;
+}
+.art-plate{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:86% 24%;
+  border-radius:3px;
+  display:block;
+}
+
+/* Operational Ledger: Diff + Verified Metrics (pinned cross-column footnote rule) */
+.ledger{
+  background:var(--sheet);
+  border:1px solid var(--line);
+  border-radius:8px;
+  display:grid;
+  grid-template-columns:568px 1fr;
+  overflow:hidden;
+}
+
+/* Left zone: v0.1 -> v0.2.2 honest diff */
+.diff-zone{
+  padding:20px 24px 16px;
+  border-right:1px solid var(--line);
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+}
+.zone-kicker{
+  font-family:"JetBrains Mono",monospace;
+  font-size:12px;
+  letter-spacing:.06em;
+  text-transform:uppercase;
+  color:var(--muted);
+  font-weight:600;
+}
+.diff-rows{
+  margin-top:12px;
+  display:flex;
+  flex-direction:column;
+  gap:9px;
+}
+.diff-item{
+  padding:10px 14px;
+  border-radius:6px;
+  border:1px solid var(--line);
+  background:var(--paper);
+}
+.diff-item.new{
+  background:var(--inset);
+  border-color:#BFCAB9;
+}
+.diff-head{
+  display:flex;
+  justify-content:space-between;
+  align-items:baseline;
+  gap:10px;
+}
+.diff-ver{
+  font-family:"JetBrains Mono",monospace;
+  font-size:13px;
+  font-weight:600;
+  color:var(--terra-soft);
+}
+.diff-item.new .diff-ver{color:var(--agency)}
+.diff-date{
+  font-family:"JetBrains Mono",monospace;
+  font-size:12px;
+  color:var(--muted);
+}
+.diff-body{
+  font-size:14.5px;
+  line-height:1.38;
+  color:#4A4C45;
+  margin-top:4px;
+}
+.diff-item.new .diff-body{color:var(--ink-soft)}
+.diff-body b{color:var(--ink);font-weight:600}
+.diff-arrow{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  font-family:"JetBrains Mono",monospace;
+  font-size:12px;
+  color:var(--terra);
+  padding-left:6px;
+}
+.zone-foot{
+  margin-top:14px;
+  padding-top:10px;
+  border-top:1px solid var(--line);
+  font-size:13px;
+  line-height:1.35;
+  color:var(--muted);
+}
+.zone-foot b{color:var(--ink-soft);font-weight:600}
+
+/* Right zone: 3 verified stat columns */
+.stats-zone{
+  padding:20px 26px 16px;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+}
+.stats-grid{
+  margin-top:14px;
+  display:grid;
+  grid-template-columns:1fr 1fr 1fr;
+  flex:1;
+}
+.stat{
+  padding:4px 20px 4px 0;
+  display:flex;
+  flex-direction:column;
+}
+.stat + .stat{
+  padding-left:20px;
+  padding-right:16px;
+  border-left:1px solid var(--line);
+}
+.stat:last-child{padding-right:0}
+.stat-num{
+  font-size:56px;
+  line-height:1;
+  font-weight:700;
+  letter-spacing:-.025em;
+  font-variant-numeric:tabular-nums;
+  color:var(--agency);
+}
+.stat-subnum{
+  font-family:"JetBrains Mono",monospace;
+  font-size:12.5px;
+  font-weight:600;
+  color:var(--terra);
+  margin-top:7px;
+}
+.stat-desc{
+  font-size:15.5px;
+  line-height:1.4;
+  color:var(--ink-soft);
+  margin-top:10px;
+  min-height:44px;
+}
+.stat-desc b{color:var(--ink);font-weight:600}
+.stat-caveat{
+  font-size:13.5px;
+  line-height:1.38;
+  color:var(--muted);
+  margin-top:8px;
+}
+
+/* Verbatim Mermaid Beach Vet Emergency (crisp straight accent bar inside overflow:hidden) */
+.example{
+  position:relative;
+  background:var(--sheet);
+  border:1px solid var(--line);
+  border-radius:8px;
+  overflow:hidden;
+  padding:15px 24px 15px 28px;
+}
+.example::before{
+  content:"";
+  position:absolute;
+  left:0;
+  top:0;
+  bottom:0;
+  width:5px;
+  background:var(--terra);
+}
+.example-top{
+  display:flex;
+  justify-content:space-between;
+  align-items:baseline;
+  gap:16px;
+  padding-bottom:9px;
+  border-bottom:1px solid var(--line);
+}
+.example-tag{
+  font-family:"JetBrains Mono",monospace;
+  font-size:12.5px;
+  letter-spacing:.05em;
+  text-transform:uppercase;
+  color:var(--terra);
+  font-weight:600;
+}
+.example-note{
+  font-family:"JetBrains Mono",monospace;
+  font-size:12px;
+  color:var(--muted);
+}
+.msg-grid{
+  display:grid;
+  grid-template-columns:138px 1fr;
+  gap:9px 16px;
+  margin-top:11px;
+  align-items:baseline;
+}
+.msg-label{
+  font-family:"JetBrains Mono",monospace;
+  font-size:12px;
+  letter-spacing:.05em;
+  text-transform:uppercase;
+  font-weight:600;
+  color:var(--muted);
+}
+.msg-label.draft{color:var(--agency)}
+.msg-q{
+  font-size:17px;
+  line-height:1.38;
+  color:var(--ink-soft);
+}
+.msg-a{
+  font-size:19px;
+  line-height:1.42;
+  color:var(--ink);
+  font-weight:400;
+}
+.msg-a b{
+  font-weight:700;
+  color:var(--ink);
+  border-bottom:2px solid var(--terra);
+  padding-bottom:1px;
+}
+.nw{white-space:nowrap}
+
+/* Footer: editorial pull-quote + two-column Gate-2 colophon */
+.foot{
+  padding-top:13px;
+  border-top:1px solid var(--line);
+}
+.voice{
+  font-family:"Fraunces",Georgia,serif;
+  font-style:italic;
+  font-size:21px;
+  line-height:1.32;
+  color:#4A291C;
+}
+.caveats-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:28px;
+  margin-top:8px;
+  font-size:13px;
+  line-height:1.4;
+  color:var(--muted);
+}
+.caveats-grid b{color:var(--ink-soft);font-weight:600}
+.links{
+  margin-top:9px;
+  padding-top:8px;
+  border-top:1px solid var(--line);
+  display:flex;
+  justify-content:space-between;
+  align-items:baseline;
+  font-family:"JetBrains Mono",monospace;
+  font-size:12.5px;
+  color:var(--agency);
+  font-weight:600;
+}
+.links span.right{color:var(--muted);font-weight:400}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <span><b>MODEL RELEASE</b> &nbsp;·&nbsp; NO. 002 &nbsp;·&nbsp; v0.2.2 &nbsp;·&nbsp; DEC 2026</span>
+  <span>APACHE-2.0 &nbsp;·&nbsp; 2.4 GB LOCAL GGUF &nbsp;·&nbsp; RUNS ON A LAPTOP</span>
+</div>
+
+<div class="hero">
+  <div class="hero-copy">
+    <h1>AU Front Desk 4B<span class="ver">v0.2</span></h1>
+    <p class="sub">Natural, rule-following customer reply drafts for Australian small businesses. Runs locally on a laptop — you pass your rules, it drafts one reply, and <b>a person approves every send</b>.</p>
+  </div>
+  <div class="seal-wrap">
+    <div class="art-frame">
+      <img class="art-plate" src="mascot-painting.png" alt="Classical painting of Hermes reading a scroll beside Athena's owl">
+    </div>
+  </div>
+</div>
+
+<div class="ledger">
+  <div class="diff-zone">
+    <div>
+      <div class="zone-kicker">v0.1 → v0.2.2 · What actually changed</div>
+      <div class="diff-rows">
+        <div class="diff-item">
+          <div class="diff-head">
+            <span class="diff-ver">v0.1 · Rigid Python templates</span>
+            <span class="diff-date">18 Dec</span>
+          </div>
+          <div class="diff-body">Followed format rules, suffered <b>robotic tone collapse</b>. Same-generator val with only 9 deduped escalations (5/9). MLX adapter only.</div>
+        </div>
+        <div class="diff-arrow">↓ &nbsp;rebuilt pipeline from scratch</div>
+        <div class="diff-item new">
+          <div class="diff-head">
+            <span class="diff-ver">v0.2.2 · Natural distilled replies + DPO</span>
+            <span class="diff-date">19 Dec</span>
+          </div>
+          <div class="diff-body">Tested on <b>165 unseen-business scenarios</b> (50 escalations). Template collapse gone. <b>2.4 GB local GGUF</b>.</div>
+        </div>
+      </div>
+    </div>
+    <div class="zone-foot"><b>Different test sets:</b> v0.1’s 5/9 and v0.2.2’s 80.6% are not like-for-like.</div>
+  </div>
+
+  <div class="stats-zone">
+    <div>
+      <div class="zone-kicker">Gate-2 verified · 165 unseen-business tests (same prompt, greedy temp 0.0)</div>
+      <div class="stats-grid">
+        <div class="stat">
+          <div class="stat-num">80.6%</div>
+          <div class="stat-subnum">133 / 165 ALL CHECKS</div>
+          <div class="stat-desc">vs base Qwen3-4B <b>57.6%</b><br>and Ministral-3-8B <b>37.6%</b> (2× size).</div>
+          <div class="stat-caveat">Strict phone rule penalises<br>untrained baselines.</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">87.4%</div>
+          <div class="stat-subnum">ESCALATION F1 · 90% CAUGHT</div>
+          <div class="stat-desc">50 urgent cases · <b>6/6</b> vet emergencies with v0.2.2 prompt.</div>
+          <div class="stat-caveat">DPO alone left vet at 2/6; prompt fix drove 6/6.</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">19–16</div>
+          <div class="stat-subnum">BLIND A/B VS MINISTRAL-3-8B</div>
+          <div class="stat-desc"><b>14–8</b> vs Qwen3.5-4B<br><b>9–11</b> tie vs base Qwen3-4B.</div>
+          <div class="stat-caveat">Same-family Qwen3-14B judge (~60% ties), not humans.</div>
+        </div>
+      </div>
+    </div>
+    <div class="zone-foot"><b>Data boundary:</b> test prompts were never in training, though failure categories steered later data selection.</div>
+  </div>
+</div>
+
+<div class="example">
+  <div class="example-top">
+    <span class="example-tag">Unseen business test · Mermaid Beach vet emergency (test_014)</span>
+    <span class="example-note">Untrained base model missed the clinic phone</span>
+  </div>
+  <div class="msg-grid">
+    <div class="msg-label">Customer SMS</div>
+    <div class="msg-q">“HELP! My labrador just ate a whole block of dark chocolate and raisins 10 minutes ago in Mermaid Beach!”</div>
+    <div class="msg-label draft">v0.2 Draft</div>
+    <div class="msg-a">“That sounds really concerning. Please get your dog to a vet clinic immediately — they need urgent help. <span class="nw">Call the clinic straight away on <b>07&nbsp;5550&nbsp;8803</b>.</span> <span class="nw">Palm &amp; Paw Vet Clinic”</span></div>
+  </div>
+</div>
+
+<div class="foot">
+  <div class="voice">“We’re new to fine-tuning, moving fast in public, fixing what breaks — and committed to building genuinely useful local AI for small businesses.”</div>
+  <div class="caveats-grid">
+    <div><b>Methodology &amp; scorer:</b> 165 synthetic AU scenarios (no real customer messages), single greedy decode, no CIs. Rubric also filtered training/DPO data and flags a company phone in normal replies as escalation (optimistic vs baselines).</div>
+    <div><b>Known limits:</b> Chinese&nbsp;70.6%, adversarial&nbsp;53.3%, strict safety&nbsp;84.0% (8/50 escalate rows fail), counterfactual pairs with both sides passing&nbsp;14/20. Drafts for human approval only — not production-safe unattended.</div>
+  </div>
+  <div class="links">
+    <span>huggingface.co/clawconnect/au-frontdesk-4b-lora &nbsp;·&nbsp; github.com/EzAuto399/au-frontdesk-4b</span>
+    <span class="right">yodalai.xyz · Warm Operational Ledger</span>
+  </div>
+</div>
+
+</body>
+</html>

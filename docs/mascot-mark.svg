@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" role="img" aria-labelledby="title desc">
+  <title id="title">Athenian Owl Seal — AU Front Desk</title>
+  <desc id="desc">A classical Greek Athenian little owl perched on an olive wreath inside a beaded coin seal, symbolising calm judgment and watchful front-desk care.</desc>
+
+  <!-- Outer coin seal (flat Warm Operational Ledger palette) -->
+  <circle cx="512" cy="512" r="480" fill="#FFFEFB"/>
+  <circle cx="512" cy="512" r="478" fill="none" stroke="#25231F" stroke-width="18"/>
+  <circle cx="512" cy="512" r="416" fill="none" stroke="#9E4427" stroke-width="10"/>
+
+  <!-- 24-bead Athenian coin border -->
+  <g fill="#25231F">
+    <circle cx="512.0" cy="64.0" r="9.5"/> <circle cx="628.0" cy="79.3" r="9.5"/> <circle cx="736.0" cy="124.0" r="9.5"/> <circle cx="828.8" cy="195.2" r="9.5"/> <circle cx="900.0" cy="288.0" r="9.5"/> <circle cx="944.7" cy="396.0" r="9.5"/> <circle cx="960.0" cy="512.0" r="9.5"/> <circle cx="944.7" cy="628.0" r="9.5"/> <circle cx="900.0" cy="736.0" r="9.5"/> <circle cx="828.8" cy="828.8" r="9.5"/> <circle cx="736.0" cy="900.0" r="9.5"/> <circle cx="628.0" cy="944.7" r="9.5"/> <circle cx="512.0" cy="960.0" r="9.5"/> <circle cx="396.0" cy="944.7" r="9.5"/> <circle cx="288.0" cy="900.0" r="9.5"/> <circle cx="195.2" cy="828.8" r="9.5"/> <circle cx="124.0" cy="736.0" r="9.5"/> <circle cx="79.3" cy="628.0" r="9.5"/> <circle cx="64.0" cy="512.0" r="9.5"/> <circle cx="79.3" cy="396.0" r="9.5"/> <circle cx="124.0" cy="288.0" r="9.5"/> <circle cx="195.2" cy="195.2" r="9.5"/> <circle cx="288.0" cy="124.0" r="9.5"/> <circle cx="396.0" cy="79.3" r="9.5"/>
+  </g>
+
+  <!-- Sculpted classical lunar crescent (authentic Athenian tetradrachm motif, upper-left field) -->
+  <path fill="#9E4427" d="M 316.7 281.1 A 46 46 0 1 0 274.7 218.0 A 38 38 0 0 1 316.7 281.1 Z"/>
+
+  <!-- Olive wreath with crossed stems and terracotta ribbon tie -->
+  <g fill="none" stroke="#3F5F45" stroke-width="10" stroke-linecap="round">
+    <path d="M538 874 C 492 864 468 858 440 852 A 354 354 0 0 1 172 612"/>
+    <path d="M486 874 C 532 864 556 858 584 852 A 354 354 0 0 0 852 612"/>
+  </g>
+  <g fill="#3F5F45">
+      <path d="M0 0 C 21.2 -15.9 55.1 -15.9 80.6 0 C 55.1 15.9 21.2 15.9 0 0 Z" transform="translate(414.4 852.3) rotate(166.0)"/>
+      <path d="M0 0 C 18.8 -14.1 48.9 -14.1 71.4 0 C 48.9 14.1 18.8 14.1 0 0 Z" transform="translate(414.4 852.3) rotate(222.0)"/>
+      <path d="M0 0 C 20.4 -15.3 53.0 -15.3 77.5 0 C 53.0 15.3 20.4 15.3 0 0 Z" transform="translate(329.7 815.4) rotate(181.0)"/>
+      <path d="M0 0 C 18.0 -13.5 46.8 -13.5 68.4 0 C 46.8 13.5 18.0 13.5 0 0 Z" transform="translate(329.7 815.4) rotate(237.0)"/>
+      <path d="M0 0 C 19.6 -14.7 51.0 -14.7 74.5 0 C 51.0 14.7 19.6 14.7 0 0 Z" transform="translate(257.4 757.9) rotate(196.0)"/>
+      <path d="M0 0 C 17.2 -12.9 44.7 -12.9 65.4 0 C 44.7 12.9 17.2 12.9 0 0 Z" transform="translate(257.4 757.9) rotate(252.0)"/>
+      <path d="M0 0 C 18.8 -14.1 48.9 -14.1 71.4 0 C 48.9 14.1 18.8 14.1 0 0 Z" transform="translate(202.4 683.6) rotate(211.0)"/>
+      <path d="M0 0 C 16.4 -12.3 42.6 -12.3 62.3 0 C 42.6 12.3 16.4 12.3 0 0 Z" transform="translate(202.4 683.6) rotate(267.0)"/>
+      <path d="M0 0 C 18.4 -12.9 47.8 -12.9 71.8 0 C 47.8 12.9 18.4 12.9 0 0 Z" transform="translate(173.5 615.5) rotate(253.0)"/>
+      <path d="M0 0 C 21.2 -15.9 55.1 -15.9 80.6 0 C 55.1 15.9 21.2 15.9 0 0 Z" transform="translate(609.6 852.3) rotate(14.0)"/>
+      <path d="M0 0 C 18.8 -14.1 48.9 -14.1 71.4 0 C 48.9 14.1 18.8 14.1 0 0 Z" transform="translate(609.6 852.3) rotate(-42.0)"/>
+      <path d="M0 0 C 20.4 -15.3 53.0 -15.3 77.5 0 C 53.0 15.3 20.4 15.3 0 0 Z" transform="translate(694.3 815.4) rotate(-1.0)"/>
+      <path d="M0 0 C 18.0 -13.5 46.8 -13.5 68.4 0 C 46.8 13.5 18.0 13.5 0 0 Z" transform="translate(694.3 815.4) rotate(-57.0)"/>
+      <path d="M0 0 C 19.6 -14.7 51.0 -14.7 74.5 0 C 51.0 14.7 19.6 14.7 0 0 Z" transform="translate(766.6 757.9) rotate(-16.0)"/>
+      <path d="M0 0 C 17.2 -12.9 44.7 -12.9 65.4 0 C 44.7 12.9 17.2 12.9 0 0 Z" transform="translate(766.6 757.9) rotate(-72.0)"/>
+      <path d="M0 0 C 18.8 -14.1 48.9 -14.1 71.4 0 C 48.9 14.1 18.8 14.1 0 0 Z" transform="translate(821.6 683.6) rotate(-31.0)"/>
+      <path d="M0 0 C 16.4 -12.3 42.6 -12.3 62.3 0 C 42.6 12.3 16.4 12.3 0 0 Z" transform="translate(821.6 683.6) rotate(-87.0)"/>
+      <path d="M0 0 C 18.4 -12.9 47.8 -12.9 71.8 0 C 47.8 12.9 18.4 12.9 0 0 Z" transform="translate(850.5 615.5) rotate(-73.0)"/>
+  </g>
+  <g fill="#9E4427">
+    <circle cx="382.7" cy="802.5" r="11"/> <circle cx="259.8" cy="709.0" r="11"/> <circle cx="641.3" cy="802.5" r="11"/> <circle cx="764.2" cy="709.0" r="11"/>
+  </g>
+  <rect x="492" y="846" width="40" height="22" rx="6" fill="#9E4427"/>
+
+  <!-- OWL: Authentic round-crowned Athenian Little Owl (Athene noctua), centered optically -->
+  <g transform="translate(0 -16)">
+    <!-- Tail feathers cleanly visible below the perch -->
+    <path fill="#25231F" d="M462 728 L562 728 L548 814 L512 798 L476 814 Z"/>
+
+    <!-- Unified head + folded wings + torso silhouette (zero seams) -->
+    <path fill="#25231F" d="M512 222
+      C 618 222 688 286 688 378
+      C 688 412 676 442 658 466
+      C 696 516 710 604 676 686
+      C 658 726 626 746 588 746
+      C 562 746 538 746 512 746
+      C 486 746 462 746 436 746
+      C 398 746 366 726 348 686
+      C 314 604 328 516 366 466
+      C 348 442 336 412 336 378
+      C 336 286 406 222 512 222 Z"/>
+
+    <!-- Crisp engraved wing feather channels -->
+    <g fill="none" stroke="#FFFEFB" stroke-width="10" stroke-linecap="round">
+      <path d="M360 526 C 354 584 364 640 390 688"/>
+      <path d="M392 538 C 388 594 398 650 422 696"/>
+      <path d="M664 526 C 670 584 660 640 634 688"/>
+      <path d="M632 538 C 636 594 626 650 602 696"/>
+    </g>
+
+    <!-- Classical Greek engraved chest plumage shield -->
+    <path fill="#FFFEFB" d="M432 508 C 460 494 564 494 592 508 C 594 586 574 662 512 714 C 450 662 430 586 432 508 Z"/>
+    <g fill="none" stroke="#25231F" stroke-width="11" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M454 544 Q 474 566 494 544"/>
+      <path d="M494 544 Q 512 566 530 544"/>
+      <path d="M530 544 Q 550 566 570 544"/>
+      <path d="M466 592 Q 489 616 512 592"/>
+      <path d="M512 592 Q 535 616 558 592"/>
+      <path d="M484 640 Q 512 666 540 640"/>
+    </g>
+
+    <!-- Twin-lobed classical facial disc -->
+    <path fill="#FFFEFB" d="M512 314
+      C 538 278 590 268 628 296
+      C 662 322 668 378 638 418
+      C 610 454 556 466 512 480
+      C 468 466 414 454 386 418
+      C 356 378 362 322 396 296
+      C 434 268 486 278 512 314 Z"/>
+
+    <!-- Watchful classical eyes -->
+    <g>
+      <circle cx="444" cy="372" r="54" fill="#25231F"/>
+      <circle cx="444" cy="372" r="39" fill="#FFFEFB"/>
+      <circle cx="444" cy="372" r="22" fill="#25231F"/>
+      <circle cx="580" cy="372" r="54" fill="#25231F"/>
+      <circle cx="580" cy="372" r="39" fill="#FFFEFB"/>
+      <circle cx="580" cy="372" r="22" fill="#25231F"/>
+    </g>
+
+    <!-- Sculpted brow bridge -->
+    <path fill="#25231F" d="M494 302 L530 302 L518 386 L506 386 Z"/>
+
+    <!-- Faceted terracotta beak -->
+    <path fill="#9E4427" d="M512 382 L542 426 L512 480 L482 426 Z"/>
+    <path fill="#25231F" d="M512 382 L512 480 L482 426 Z" opacity="0.16"/>
+
+    <!-- Unified rounded-cap perch bar -->
+    <rect x="330" y="750" width="364" height="16" rx="8" fill="#3F5F45"/>
+
+    <!-- Crisp terracotta talons gripping the perch -->
+    <g fill="none" stroke="#9E4427" stroke-width="12" stroke-linecap="round">
+      <path d="M438 736 C 432 750 430 764 434 776"/>
+      <path d="M460 738 C 458 752 458 766 460 778"/>
+      <path d="M482 736 C 486 750 488 764 484 776"/>
+      <path d="M586 736 C 592 750 594 764 590 776"/>
+      <path d="M564 738 C 566 752 566 766 564 778"/>
+      <path d="M542 736 C 538 750 536 764 540 776"/>
+    </g>
+  </g>
+</svg>

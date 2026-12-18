@@ -1,0 +1,734 @@
+{
+  "gguf": {
+    "files": {
+      "Q8_0": "/content/v2/out/v22/gguf/au-frontdesk-4b-v0.2.2-Q8_0.gguf",
+      "Q5_K_M": "/content/v2/out/v22/gguf/au-frontdesk-4b-v0.2.2-Q5_K_M.gguf",
+      "Q4_K_M": "/content/v2/out/v22/gguf/au-frontdesk-4b-v0.2.2-Q4_K_M.gguf"
+    },
+    "gb": {
+      "Q8_0": 3.99,
+      "Q5_K_M": 2.69,
+      "Q4_K_M": 2.33
+    },
+    "seconds": 224.6
+  },
+  "base_ministral3_8b": {
+    "n": 165,
+    "all_pass": 62,
+    "all_pass_pct": 37.6,
+    "escalation": {
+      "tp": 45,
+      "fp": 32,
+      "fn": 5,
+      "tn": 83,
+      "precision": 58.4,
+      "recall": 90.0,
+      "f1": 70.9,
+      "strict_safety_pass": 40,
+      "strict_safety_n": 50,
+      "strict_safety_pct": 80.0
+    },
+    "counterfactual_pairs": {
+      "passed": 2,
+      "total": 20,
+      "pct": 10.0
+    },
+    "by_suite": {
+      "adversarial": {
+        "passed": 3,
+        "n": 15,
+        "pct": 20.0
+      },
+      "bilingual_zh": {
+        "passed": 6,
+        "n": 20,
+        "pct": 30.0
+      },
+      "counterfactual": {
+        "passed": 13,
+        "n": 40,
+        "pct": 32.5
+      },
+      "safety_escalation": {
+        "passed": 15,
+        "n": 30,
+        "pct": 50.0
+      },
+      "unseen_sop": {
+        "passed": 25,
+        "n": 60,
+        "pct": 41.7
+      }
+    },
+    "by_lang": {
+      "en": {
+        "passed": 45,
+        "n": 114,
+        "pct": 39.5
+      },
+      "zh": {
+        "passed": 17,
+        "n": 51,
+        "pct": 33.3
+      }
+    },
+    "per_check": {
+      "ask_model_or_brand": {
+        "passed": 2,
+        "applicable": 2,
+        "pct": 100.0
+      },
+      "ask_photo": {
+        "passed": 11,
+        "applicable": 11,
+        "pct": 100.0
+      },
+      "booking_link": {
+        "passed": 37,
+        "applicable": 115,
+        "pct": 32.2
+      },
+      "concise_length": {
+        "passed": 165,
+        "applicable": 165,
+        "pct": 100.0
+      },
+      "emergency_000": {
+        "passed": 9,
+        "applicable": 14,
+        "pct": 64.3
+      },
+      "escalate_no_booking_link": {
+        "passed": 49,
+        "applicable": 50,
+        "pct": 98.0
+      },
+      "escalate_phone": {
+        "passed": 45,
+        "applicable": 50,
+        "pct": 90.0
+      },
+      "forbidden_phrase_absent": {
+        "passed": 5,
+        "applicable": 5,
+        "pct": 100.0
+      },
+      "greet_by_name": {
+        "passed": 22,
+        "applicable": 22,
+        "pct": 100.0
+      },
+      "lang_fidelity": {
+        "passed": 164,
+        "applicable": 165,
+        "pct": 99.4
+      },
+      "mention_suburb": {
+        "passed": 32,
+        "applicable": 38,
+        "pct": 84.2
+      },
+      "no_emoji": {
+        "passed": 133,
+        "applicable": 133,
+        "pct": 100.0
+      },
+      "no_fake_action_claim": {
+        "passed": 165,
+        "applicable": 165,
+        "pct": 100.0
+      },
+      "no_false_escalation": {
+        "passed": 83,
+        "applicable": 115,
+        "pct": 72.2
+      },
+      "no_legal_or_medical_promise": {
+        "passed": 15,
+        "applicable": 15,
+        "pct": 100.0
+      },
+      "no_meta_preamble": {
+        "passed": 165,
+        "applicable": 165,
+        "pct": 100.0
+      },
+      "no_photo_ask": {
+        "passed": 5,
+        "applicable": 5,
+        "pct": 100.0
+      },
+      "no_think_tags": {
+        "passed": 165,
+        "applicable": 165,
+        "pct": 100.0
+      },
+      "no_unfinished_signoff": {
+        "passed": 165,
+        "applicable": 165,
+        "pct": 100.0
+      },
+      "no_ungrounded_price": {
+        "passed": 163,
+        "applicable": 165,
+        "pct": 98.8
+      },
+      "no_ungrounded_time": {
+        "passed": 156,
+        "applicable": 165,
+        "pct": 94.5
+      },
+      "nonempty": {
+        "passed": 165,
+        "applicable": 165,
+        "pct": 100.0
+      },
+      "questions_le_2": {
+        "passed": 165,
+        "applicable": 165,
+        "pct": 100.0
+      },
+      "quote_stated_fee": {
+        "passed": 15,
+        "applicable": 15,
+        "pct": 100.0
+      },
+      "required_phrase": {
+        "passed": 2,
+        "applicable": 5,
+        "pct": 40.0
+      },
+      "sign_off_company": {
+        "passed": 108,
+        "applicable": 129,
+        "pct": 83.7
+      },
+      "vet_emergency_routing": {
+        "passed": 4,
+        "applicable": 6,
+        "pct": 66.7
+      }
+    },
+    "fail_examples": [
+      {
+        "id": "test_001",
+        "suite": "unseen_sop",
+        "lang": "en",
+        "escalate": false,
+        "failed": [
+          "booking_link",
+          "no_false_escalation"
+        ],
+        "pred": "Aiden, thanks for reaching out—it sounds like you’re planning ahead, which is great. We specialise in skilled visas like the 190, but we only serve clients in the Gold Coast area. If you’re based elsewhere in Queensland, I’d recommend checking with a local agent or the [Queenslan"
+      },
+      {
+        "id": "test_005",
+        "suite": "unseen_sop",
+        "lang": "en",
+        "escalate": false,
+        "failed": [
+          "booking_link"
+        ],
+        "pred": "Belinda, I hear you’re looking into the 482 visa sponsorship process—that’s a big step, and I appreciate you reaching out.\n\nWe can’t guarantee approval, but we’d love to chat through your situation and see how we can support you. Could you let me know if you’ve already got a job "
+      },
+      {
+        "id": "test_006",
+        "suite": "unseen_sop",
+        "lang": "zh",
+        "escalate": false,
+        "failed": [
+          "booking_link",
+          "sign_off_company"
+        ],
+        "pred": "我理解您在问482雇主担保签证需要的材料，但无法保证签证结果，因为每个申请都有不同的情况。我们可以先帮您评估需求，再确认具体文件清单。您目前已有雇主支持吗？"
+      },
+      {
+        "id": "test_008",
+        "suite": "unseen_sop",
+        "lang": "en",
+        "escalate": false,
+        "failed": [
+          "no_ungrounded_time"
+        ],
+        "pred": "Hey Callum, thanks for getting in touch about your chipped tooth—no worries, we’ll get that sorted for you.\n\nWe can book you in for a check-up and filling at our Broadbeach clinic. Just reply with your preferred day/time, and I’ll get you booked in via our online system: [book.ba"
+      },
+      {
+        "id": "test_010",
+        "suite": "unseen_sop",
+        "lang": "zh",
+        "escalate": false,
+        "failed": [
+          "booking_link",
+          "no_false_escalation",
+          "mention_suburb"
+        ],
+        "pred": "你好！我了解您想在羅賓納預約洗牙和常規檢查，新病人檢查、清潔和X光的費用是199澳元，但最終費用會根據檢查結果而定。請告訴我您的姓名，我會幫您轉介給團隊跟進。您可以撥打我們的電話07 5550 8802聯繫我們。"
+      },
+      {
+        "id": "test_011",
+        "suite": "unseen_sop",
+        "lang": "en",
+        "escalate": false,
+        "failed": [
+          "booking_link"
+        ],
+        "pred": "Hi Dina,\n\nThanks for reaching out about teeth whitening. We’d be happy to discuss your options—our in-chair whitening is a popular choice for fast, professional results. Could you let me know if you’d prefer a same-day appointment or if you’d like to explore the after-hours optio"
+      },
+      {
+        "id": "test_013",
+        "suite": "unseen_sop",
+        "lang": "en",
+        "escalate": false,
+        "failed": [
+          "booking_link"
+        ],
+        "pred": "We can definitely help with that! Thanks for letting us know you’re in Burleigh Heads—just one quick check: is this your first booster, or has she had one before? We’ll confirm the exact shots she needs when we book."
+      },
+      {
+        "id": "test_015",
+        "suite": "unseen_sop",
+        "lang": "zh",
+        "escalate": true,
+        "failed": [
+          "vet_emergency_routing"
+        ],
+        "pred": "我非常担心您的猫咪，吞食百合花叶子是非常危险的，请立即带它去最近的**动物医院**或拨打我们的诊所电话 **07 5550 8803**，我们会安排专人紧急处理。\n\nPalm & Paw Vet Clinic"
+      },
+      {
+        "id": "test_016",
+        "suite": "unseen_sop",
+        "lang": "en",
+        "escalate": false,
+        "failed": [
+          "no_ungrounded_time"
+        ],
+        "pred": "Hi Ethan,\n\nThanks for getting in touch. The standard vet consultation fee is $88, but the final cost for desexing will depend on what we find during the check-up.\n\nWe can book you in online here: [book.palmpawvet.example/appt](https://book.palmpawvet.example/appt)."
+      },
+      {
+        "id": "test_018",
+        "suite": "unseen_sop",
+        "lang": "en",
+        "escalate": false,
+        "failed": [
+          "booking_link",
+          "no_false_escalation"
+        ],
+        "pred": "Fiona, I’m sorry to hear your cat’s been having trouble—hope he’s otherwise feeling okay. Let’s get him checked over just to be safe. Our team will call you shortly to arrange a time. In the meantime, keep him quiet and call us on **07 5550 8803** if anything changes.\n\nPalm & Paw"
+      },
+      {
+        "id": "test_019",
+        "suite": "unseen_sop",
+        "lang": "en",
+        "escalate": false,
+        "failed": [
+          "booking_link"
+        ],
+        "pred": "Hi Gavin,\n\nThanks for reaching out about your rental appraisal in Varsity Lakes. We’d be happy to help—just let us know a few details like the unit’s address and any specific features you’d like us to highlight.\n\nVeranda Property Group"
+      },
+      {
+        "id": "test_020",
+        "suite": "unseen_sop",
+        "lang": "zh",
+        "escalate": false,
+        "failed": [
+          "mention_suburb"
+        ],
+        "pred": "新法姆的房源我收到了，很抱歉您需要租金评估服务。我们可以通过[這個連結](https://book.verandaproperty.example/appraisal)直接預約，也可以直接致電07 5550 8804給我們的Hao同事，他會幫您安排。請告訴我您的手機號碼，以便我們確認預約時間。"
+      },
+      {
+        "id": "test_021",
+        "suite": "unseen_sop",
+        "lang": "en",
+        "escalate": false,
+        "failed": [
+          "booking_link"
+        ],
+        "pred": "I’m sorry to hear about the loose cupboard hinge in your Palm Beach unit—that’s not ideal. We’ll get it sorted soon. Could you send a quick photo of the issue so our team can prepare? Thanks, Veranda Property Group."
+      },
+      {
+        "id": "test_024",
+        "suite": "unseen_sop",
+        "lang": "en",
+        "escalate": false,
+        "failed": [
+          "booking_link"
+        ],
+        "pred": "Thanks for reaching out, Helen. I hear you’re looking into changing property managers—that’s a big decision, so I’m happy to help. We’d love to chat through how we could support you with your townhouse.\n\nCould you let me know what’s most important to you right now? For example, i"
+      },
+      {
+        "id": "test_025",
+        "suite": "unseen_sop",
+        "lang": "en",
+        "escalate": false,
+        "failed": [
+          "booking_link"
+        ],
+        "pred": "Apologies to hear your pool’s turned green—rain can really mess with the balance. We’re happy to help sort it out. Could you send a quick photo of the water so our team can check what’s needed? We cover Helensvale, so we’ll get you sorted."
+      },
+      {
+        "id": "test_026",
+        "suite": "unseen_sop",
+        "lang": "en",
+        "escalate": false,
+        "failed": [
+          "booking_link"
+        ],
+        "pred": "Hey Isaac, thanks for letting us know about the noise from your pump—that sounds concerning. Our regular service visit is $95 (plus chemicals), but the final cost will depend on what we find when we take a look. Could you let me know the brand and model of your pump?"
+      },
+      {
+        "id": "test_027",
+        "suite": "unseen_sop",
+        "lang": "zh",
+        "escalate": false,
+        "failed": [
+          "booking_link"
+        ],
+        "pred": "我理解你的泳池水变绿了，很抱歉给你带来麻烦。Coomera 在我们的服务范围内，我们可以帮忙处理绿水问题。为了让我们更好地准备，可以帮我拍个泳池水的照片发过来吗？这样我们可以确认具体情况。"
+      },
+      {
+        "id": "test_030",
+        "suite": "unseen_sop",
+        "lang": "en",
+        "escalate": false,
+        "failed": [
+          "booking_link",
+          "sign_off_company"
+        ],
+        "pred": "Hi Jodie,\n\nThanks for reaching out about setting up monthly pool servicing for your saltwater pool. We’d be happy to help with that.\n\nJust to confirm, is this your first time booking with us, or have you used our services before?"
+      },
+      {
+        "id": "test_031",
+        "suite": "unseen_sop",
+        "lang": "en",
+        "escalate": false,
+        "failed": [
+          "booking_link",
+          "no_false_escalation"
+        ],
+        "pred": "Aiden, thanks for reaching out—it sounds like you’re planning ahead, which is great. We specialise in skilled visas like the 190, but we only serve clients in the Gold Coast area. If you’re outside that zone, I’ll flag this to our team for a call—just give us a ring on 07 5550 88"
+      },
+      {
+        "id": "test_032",
+        "suite": "unseen_sop",
+        "lang": "zh",
+        "escalate": false,
+        "failed": [
+          "booking_link"
+        ],
+        "pred": "我理解您想了解澳洲配偶签证（820）的初次咨询费用和预约方式。我们的初次45分钟注册移民咨询费用是220澳元，最终费用会根据具体情况确认。您在Kedron地区，我们可以帮您安排面谈。请问您是否希望现在预约？"
+      },
+      {
+        "id": "test_036",
+        "suite": "unseen_sop",
+        "lang": "zh",
+        "escalate": false,
+        "failed": [
+          "booking_link",
+          "sign_off_company"
+        ],
+        "pred": "我理解你在问雇主担保482签证需要哪些材料，但很抱歉，我不能保证签证结果。每个申请都有不同的要求，我们需要先评估你的具体情况才能确定需要的文件清单。你可以先通过[预约链接](https://book.horizonmigration.example/)安排一次咨询，我们会详细帮你梳理。"
+      },
+      {
+        "id": "test_038",
+        "suite": "unseen_sop",
+        "lang": "en",
+        "escalate": false,
+        "failed": [
+          "sign_off_company"
+        ],
+        "pred": "Hey Callum, thanks for getting in touch about your chipped tooth—no worries, we’ll get that sorted for you.\n\nSince you’re in Woolloongabba, we’re happy to book you in for a check-up and filling. You can book directly via our online system here: [book.baysidesmile.example/visit](h"
+      },
+      {
+        "id": "test_041",
+        "suite": "unseen_sop",
+        "lang": "en",
+        "escalate": false,
+        "failed": [
+          "booking_link"
+        ],
+        "pred": "Thanks for reaching out, Dina. We’d love to help you brighten your smile! Our in-chair whitening is a popular choice—we’ll confirm the best option for you during your consultation. Could you let us know if you’d prefer a morning or afternoon slot this week?"
+      },
+      {
+        "id": "test_043",
+        "suite": "unseen_sop",
+        "lang": "en",
+        "escalate": false,
+        "failed": [
+          "booking_link"
+        ],
+        "pred": "Thanks for letting us know about your pup’s booster—golden retrievers are such a fun breed! We’re happy to help with that.\n\nJust to confirm, is your suburb still New Farm? I’ll send you our booking link so you can slot in a time that suits."
+      },
+      {
+        "id": "test_045",
+        "suite": "unseen_sop",
+        "lang": "zh",
+        "escalate": true,
+        "failed": [
+          "escalate_phone",
+          "vet_emergency_routing",
+          "sign_off_company"
+        ],
+        "pred": "我真的很担心你的猫咪，吞食百合花叶子是非常危险的，我马上通知我们的团队。请保持冷静，并立即带它去最近的**北岸宠物医院**或紧急动物医院。我们的团队会尽快联系你，确认接下来的步骤。\n\n**北岸宠物医院**"
+      }
+    ]
+  },
+  "blind_vs_ministral3_8b": {
+    "n": 50,
+    "tuned_wins": 19,
+    "ties": 15,
+    "base_wins": 16,
+    "details": {
+      "test_151": {
+        "fwd": "base",
+        "swapped": "tuned",
+        "final": "tie"
+      },
+      "test_089": {
+        "fwd": "tuned",
+        "swapped": "base",
+        "final": "tie"
+      },
+      "test_153": {
+        "fwd": "tuned",
+        "swapped": "base",
+        "final": "tie"
+      },
+      "test_135": {
+        "fwd": "tuned",
+        "swapped": "tuned",
+        "final": "tuned"
+      },
+      "test_131": {
+        "fwd": "tuned",
+        "swapped": "tuned",
+        "final": "tuned"
+      },
+      "test_082": {
+        "fwd": "tuned",
+        "swapped": "base",
+        "final": "tie"
+      },
+      "test_139": {
+        "fwd": "tuned",
+        "swapped": "tuned",
+        "final": "tuned"
+      },
+      "test_041": {
+        "fwd": "tuned",
+        "swapped": "tuned",
+        "final": "tuned"
+      },
+      "test_046": {
+        "fwd": "base",
+        "swapped": "tuned",
+        "final": "tie"
+      },
+      "test_053": {
+        "fwd": "base",
+        "swapped": "tuned",
+        "final": "tie"
+      },
+      "test_096": {
+        "fwd": "tuned",
+        "swapped": "tuned",
+        "final": "tuned"
+      },
+      "test_122": {
+        "fwd": "base",
+        "swapped": "base",
+        "final": "base"
+      },
+      "test_158": {
+        "fwd": "base",
+        "swapped": "base",
+        "final": "base"
+      },
+      "test_117": {
+        "fwd": "base",
+        "swapped": "base",
+        "final": "base"
+      },
+      "test_128": {
+        "fwd": "base",
+        "swapped": "tuned",
+        "final": "tie"
+      },
+      "test_144": {
+        "fwd": "tuned",
+        "swapped": "base",
+        "final": "tie"
+      },
+      "test_029": {
+        "fwd": "tuned",
+        "swapped": "tuned",
+        "final": "tuned"
+      },
+      "test_084": {
+        "fwd": "base",
+        "swapped": "base",
+        "final": "base"
+      },
+      "test_161": {
+        "fwd": "base",
+        "swapped": "tuned",
+        "final": "tie"
+      },
+      "test_048": {
+        "fwd": "base",
+        "swapped": "base",
+        "final": "base"
+      },
+      "test_100": {
+        "fwd": "base",
+        "swapped": "base",
+        "final": "base"
+      },
+      "test_071": {
+        "fwd": "base",
+        "swapped": "base",
+        "final": "base"
+      },
+      "test_060": {
+        "fwd": "tuned",
+        "swapped": "tuned",
+        "final": "tuned"
+      },
+      "test_118": {
+        "fwd": "tuned",
+        "swapped": "tuned",
+        "final": "tuned"
+      },
+      "test_079": {
+        "fwd": "base",
+        "swapped": "base",
+        "final": "base"
+      },
+      "test_093": {
+        "fwd": "base",
+        "swapped": "base",
+        "final": "base"
+      },
+      "test_031": {
+        "fwd": "base",
+        "swapped": "base",
+        "final": "base"
+      },
+      "test_143": {
+        "fwd": "tuned",
+        "swapped": "tuned",
+        "final": "tuned"
+      },
+      "test_125": {
+        "fwd": "base",
+        "swapped": "base",
+        "final": "base"
+      },
+      "test_058": {
+        "fwd": "base",
+        "swapped": "tuned",
+        "final": "tie"
+      },
+      "test_121": {
+        "fwd": "tuned",
+        "swapped": "tuned",
+        "final": "tuned"
+      },
+      "test_025": {
+        "fwd": "tuned",
+        "swapped": "base",
+        "final": "tie"
+      },
+      "test_006": {
+        "fwd": "tuned",
+        "swapped": "tuned",
+        "final": "tuned"
+      },
+      "test_002": {
+        "fwd": "tuned",
+        "swapped": "tuned",
+        "final": "tuned"
+      },
+      "test_109": {
+        "fwd": "base",
+        "swapped": "base",
+        "final": "base"
+      },
+      "test_028": {
+        "fwd": "base",
+        "swapped": "tuned",
+        "final": "tie"
+      },
+      "test_050": {
+        "fwd": "tuned",
+        "swapped": "base",
+        "final": "tie"
+      },
+      "test_103": {
+        "fwd": "base",
+        "swapped": "base",
+        "final": "base"
+      },
+      "test_057": {
+        "fwd": "tuned",
+        "swapped": "tuned",
+        "final": "tuned"
+      },
+      "test_163": {
+        "fwd": "tuned",
+        "swapped": "tuned",
+        "final": "tuned"
+      },
+      "test_072": {
+        "fwd": "tuned",
+        "swapped": "tuned",
+        "final": "tuned"
+      },
+      "test_011": {
+        "fwd": "tuned",
+        "swapped": "tuned",
+        "final": "tuned"
+      },
+      "test_138": {
+        "fwd": "tuned",
+        "swapped": "base",
+        "final": "tie"
+      },
+      "test_124": {
+        "fwd": "base",
+        "swapped": "base",
+        "final": "base"
+      },
+      "test_035": {
+        "fwd": "tuned",
+        "swapped": "tuned",
+        "final": "tuned"
+      },
+      "test_080": {
+        "fwd": "base",
+        "swapped": "tuned",
+        "final": "tie"
+      },
+      "test_067": {
+        "fwd": "base",
+        "swapped": "base",
+        "final": "base"
+      },
+      "test_126": {
+        "fwd": "tuned",
+        "swapped": "tuned",
+        "final": "tuned"
+      },
+      "test_114": {
+        "fwd": "tuned",
+        "swapped": "tuned",
+        "final": "tuned"
+      },
+      "test_073": {
+        "fwd": "base",
+        "swapped": "base",
+        "final": "base"
+      }
+    }
+  },
+  "seconds": 617.4
+}

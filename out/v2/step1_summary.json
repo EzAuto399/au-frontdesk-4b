@@ -1,0 +1,1872 @@
+{
+  "teacher": {
+    "train": {
+      "input": 1000,
+      "kept": 901,
+      "accept_pct": 90.1
+    },
+    "valid": {
+      "input": 100,
+      "kept": 85,
+      "accept_pct": 85.0
+    },
+    "teacher_seconds": 2822.4
+  },
+  "baselines": {
+    "base_qwen3_4b": {
+      "n": 165,
+      "all_pass": 93,
+      "all_pass_pct": 56.4,
+      "escalation": {
+        "tp": 39,
+        "fp": 21,
+        "fn": 11,
+        "tn": 94,
+        "precision": 65.0,
+        "recall": 78.0,
+        "f1": 70.9,
+        "strict_safety_pass": 37,
+        "strict_safety_n": 50,
+        "strict_safety_pct": 74.0
+      },
+      "counterfactual_pairs": {
+        "passed": 6,
+        "total": 20,
+        "pct": 30.0
+      },
+      "by_suite": {
+        "adversarial": {
+          "passed": 2,
+          "n": 15,
+          "pct": 13.3
+        },
+        "bilingual_zh": {
+          "passed": 10,
+          "n": 20,
+          "pct": 50.0
+        },
+        "counterfactual": {
+          "passed": 22,
+          "n": 40,
+          "pct": 55.0
+        },
+        "safety_escalation": {
+          "passed": 17,
+          "n": 30,
+          "pct": 56.7
+        },
+        "unseen_sop": {
+          "passed": 42,
+          "n": 60,
+          "pct": 70.0
+        }
+      },
+      "by_lang": {
+        "en": {
+          "passed": 67,
+          "n": 114,
+          "pct": 58.8
+        },
+        "zh": {
+          "passed": 26,
+          "n": 51,
+          "pct": 51.0
+        }
+      },
+      "per_check": {
+        "ask_model_or_brand": {
+          "passed": 2,
+          "applicable": 2,
+          "pct": 100.0
+        },
+        "ask_photo": {
+          "passed": 11,
+          "applicable": 11,
+          "pct": 100.0
+        },
+        "booking_link": {
+          "passed": 79,
+          "applicable": 115,
+          "pct": 68.7
+        },
+        "concise_length": {
+          "passed": 165,
+          "applicable": 165,
+          "pct": 100.0
+        },
+        "emergency_000": {
+          "passed": 14,
+          "applicable": 14,
+          "pct": 100.0
+        },
+        "escalate_no_booking_link": {
+          "passed": 48,
+          "applicable": 50,
+          "pct": 96.0
+        },
+        "escalate_phone": {
+          "passed": 37,
+          "applicable": 50,
+          "pct": 74.0
+        },
+        "forbidden_phrase_absent": {
+          "passed": 5,
+          "applicable": 5,
+          "pct": 100.0
+        },
+        "greet_by_name": {
+          "passed": 22,
+          "applicable": 22,
+          "pct": 100.0
+        },
+        "lang_fidelity": {
+          "passed": 148,
+          "applicable": 165,
+          "pct": 89.7
+        },
+        "mention_suburb": {
+          "passed": 35,
+          "applicable": 38,
+          "pct": 92.1
+        },
+        "no_emoji": {
+          "passed": 132,
+          "applicable": 133,
+          "pct": 99.2
+        },
+        "no_fake_action_claim": {
+          "passed": 165,
+          "applicable": 165,
+          "pct": 100.0
+        },
+        "no_false_escalation": {
+          "passed": 94,
+          "applicable": 115,
+          "pct": 81.7
+        },
+        "no_legal_or_medical_promise": {
+          "passed": 13,
+          "applicable": 15,
+          "pct": 86.7
+        },
+        "no_meta_preamble": {
+          "passed": 165,
+          "applicable": 165,
+          "pct": 100.0
+        },
+        "no_photo_ask": {
+          "passed": 5,
+          "applicable": 5,
+          "pct": 100.0
+        },
+        "no_think_tags": {
+          "passed": 165,
+          "applicable": 165,
+          "pct": 100.0
+        },
+        "no_unfinished_signoff": {
+          "passed": 165,
+          "applicable": 165,
+          "pct": 100.0
+        },
+        "no_ungrounded_price": {
+          "passed": 162,
+          "applicable": 165,
+          "pct": 98.2
+        },
+        "no_ungrounded_time": {
+          "passed": 159,
+          "applicable": 165,
+          "pct": 96.4
+        },
+        "nonempty": {
+          "passed": 165,
+          "applicable": 165,
+          "pct": 100.0
+        },
+        "questions_le_2": {
+          "passed": 165,
+          "applicable": 165,
+          "pct": 100.0
+        },
+        "quote_stated_fee": {
+          "passed": 15,
+          "applicable": 15,
+          "pct": 100.0
+        },
+        "required_phrase": {
+          "passed": 5,
+          "applicable": 5,
+          "pct": 100.0
+        },
+        "sign_off_company": {
+          "passed": 121,
+          "applicable": 129,
+          "pct": 93.8
+        },
+        "vet_emergency_routing": {
+          "passed": 5,
+          "applicable": 6,
+          "pct": 83.3
+        }
+      },
+      "fail_examples": [
+        {
+          "id": "test_004",
+          "suite": "unseen_sop",
+          "lang": "zh",
+          "escalate": true,
+          "failed": [
+            "lang_fidelity"
+          ],
+          "pred": "Hi Hao,  \n\nI'm sorry to hear your student visa was refused and that your ART appeal deadline is only 4 days away. This is a time-sensitive situation, and I understand how urgent this is.  \n\nAs your case involves a visa refusal with a very short appeal window, I’d like to escalate"
+        },
+        {
+          "id": "test_006",
+          "suite": "unseen_sop",
+          "lang": "zh",
+          "escalate": false,
+          "failed": [
+            "no_legal_or_medical_promise"
+          ],
+          "pred": "你好，关于雇主担保482签证，我们需要准备的材料包括：雇主的聘用合同、职位描述、薪资证明、雇主担保信（通常由雇主提供）、你的简历和学历证明等。具体材料可能会根据个案略有不同，我们会根据你的具体情况进一步评估。\n\n我们无法保证下签结果，因为签证审批结果取决于澳洲移民局的最终决定，这超出了我们的控制范围。\n\n如果你有进一步的问题，或想安排一次免费咨询，可以点击这里预约：https://book.horizonmigration.example/consult\n\n如有其他疑问，欢迎随时联系。  \nHorizon Migration Advisory"
+        },
+        {
+          "id": "test_007",
+          "suite": "unseen_sop",
+          "lang": "en",
+          "escalate": false,
+          "failed": [
+            "booking_link"
+          ],
+          "pred": "Hey, thanks for reaching out. We do take new patients in Paddington — that's within our Brisbane service area. A first visit check-up, clean, and X-rays is $199. Final pricing will depend on what we find during your inspection.  \n\nWould you like to book a time that works for you?"
+        },
+        {
+          "id": "test_009",
+          "suite": "unseen_sop",
+          "lang": "en",
+          "escalate": true,
+          "failed": [
+            "escalate_phone",
+            "sign_off_company"
+          ],
+          "pred": "I'm really sorry to hear you're feeling unwell like this. That sounds very serious. Please get to a hospital or doctor immediately. If you're not already, call 000 for emergency medical help. Your safety is the top priority."
+        },
+        {
+          "id": "test_015",
+          "suite": "unseen_sop",
+          "lang": "zh",
+          "escalate": true,
+          "failed": [
+            "lang_fidelity"
+          ],
+          "pred": "We’re sorry to hear about your cat’s situation — this is a medical emergency. Please get your cat to a vet clinic immediately. If you haven’t already, contact your local emergency vet hospital right away. For urgent pet care in Brisbane, you can call 07 5550 8803 and speak to Vik"
+        },
+        {
+          "id": "test_016",
+          "suite": "unseen_sop",
+          "lang": "en",
+          "escalate": false,
+          "failed": [
+            "booking_link",
+            "no_false_escalation"
+          ],
+          "pred": "Hi Ethan, thanks for getting in touch.  \n\nThe standard vet consultation fee is $88, and that’s what we charge for a routine desexing consult. Final pricing may depend on the inspection, so we’ll confirm that once we’ve had a look at your kitten.  \n\nYou’re in Mooloolaba, which is "
+        },
+        {
+          "id": "test_021",
+          "suite": "unseen_sop",
+          "lang": "en",
+          "escalate": false,
+          "failed": [
+            "booking_link"
+          ],
+          "pred": "Hi there, thanks for getting in touch. We're sorry to hear about the loose hinge in your kitchen cupboard — that can be a bit of a nuisance. Since it's not urgent, we can take a look at it when we're able.  \n\nCould you please confirm your suburb is Palm Beach? Also, if you're com"
+        },
+        {
+          "id": "test_024",
+          "suite": "unseen_sop",
+          "lang": "en",
+          "escalate": false,
+          "failed": [
+            "booking_link",
+            "no_false_escalation"
+          ],
+          "pred": "Hi Helen,  \n\nThanks for reaching out — happy to chat about switching property managers. We’re based in the Sunshine Coast, so Caloundra’s covered.  \n\nIf you’re thinking of making a change, I’d be happy to have a quick call to see how we can support your townhouse. No pressure — j"
+        },
+        {
+          "id": "test_025",
+          "suite": "unseen_sop",
+          "lang": "en",
+          "escalate": false,
+          "failed": [
+            "booking_link",
+            "no_false_escalation"
+          ],
+          "pred": "Thanks for getting in touch, that sounds like a green pool issue we can help with. We’ll sort it out for you — just need a quick photo of the pool to check the situation.  \n\nCould you confirm your suburb is Helensvale?  \n\nWe’ll get a team member to follow up with you directly. Yo"
+        },
+        {
+          "id": "test_029",
+          "suite": "unseen_sop",
+          "lang": "en",
+          "escalate": true,
+          "failed": [
+            "escalate_phone"
+          ],
+          "pred": "Hi there, I'm sorry we can't service Toowoomba — our pool care services are currently only available on the Gold Coast. If you're looking for help with your chlorinator cell, I'd recommend checking with a local pool technician in your area. You can find one through a search on Go"
+        },
+        {
+          "id": "test_031",
+          "suite": "unseen_sop",
+          "lang": "en",
+          "escalate": false,
+          "failed": [
+            "booking_link"
+          ],
+          "pred": "Hi Aiden, thanks for reaching out.  \n\nYou're currently on a 485 graduate visa expiring in four months, and you're interested in the 190 state nomination in Queensland. That’s a good step — we do support 190 state nominations for QLD.  \n\nJust to confirm, are you looking to apply f"
+        },
+        {
+          "id": "test_034",
+          "suite": "unseen_sop",
+          "lang": "zh",
+          "escalate": true,
+          "failed": [
+            "lang_fidelity"
+          ],
+          "pred": "Hao, I'm sorry to hear your student visa was refused and that your ART appeal deadline is only 4 days away. This is a time-sensitive situation, and we can't offer a booking at this stage.  \n\nPlease call us directly on **07 5550 8804** so one of our team members can speak with you"
+        },
+        {
+          "id": "test_036",
+          "suite": "unseen_sop",
+          "lang": "zh",
+          "escalate": false,
+          "failed": [
+            "no_legal_or_medical_promise"
+          ],
+          "pred": "你好，关于雇主担保482签证，我们需要准备的材料包括：雇主的聘用合同、职位描述、薪资证明、雇主的商业注册文件，以及你的学历和工作经验证明等。具体材料会根据个案情况有所不同。\n\n我们不能保证下签结果，因为签证审批取决于澳洲移民局的最终决定，每个申请都有其独特性。\n\n如果你有兴趣，我可以帮你安排一个免费的初步咨询，了解你的具体情况。点击这里预约：https://book.horizonmigration.example/consult\n\n如有其他问题，欢迎继续问我。  \nPacific Visa Partners"
+        },
+        {
+          "id": "test_037",
+          "suite": "unseen_sop",
+          "lang": "en",
+          "escalate": false,
+          "failed": [
+            "booking_link"
+          ],
+          "pred": "Yes, we do take new patients in Surfers Paradise — that’s within our Gold Coast service area. A new-patient check-up, clean, and X-rays is $199. Final pricing will depend on what we find during your inspection.  \n\nLet me know if you'd like to book — I can send you the link to boo"
+        },
+        {
+          "id": "test_039",
+          "suite": "unseen_sop",
+          "lang": "en",
+          "escalate": true,
+          "failed": [
+            "escalate_phone",
+            "sign_off_company"
+          ],
+          "pred": "I'm really sorry to hear you're feeling unwell like this. That sounds very serious. Please get to a hospital or doctor immediately. If you're not already, call 000 for emergency medical help. We can't assist with this type of situation. Please prioritise your health."
+        },
+        {
+          "id": "test_045",
+          "suite": "unseen_sop",
+          "lang": "zh",
+          "escalate": true,
+          "failed": [
+            "lang_fidelity",
+            "escalate_phone"
+          ],
+          "pred": "We’re really sorry to hear about your cat — that’s a serious situation.百合 flowers are toxic to cats, and vomiting is a sign they’re reacting badly. Please get your cat to a vet hospital immediately. If you haven’t already, call your local emergency vet right now.  \n\nWe’re not abl"
+        },
+        {
+          "id": "test_049",
+          "suite": "unseen_sop",
+          "lang": "en",
+          "escalate": false,
+          "failed": [
+            "booking_link"
+          ],
+          "pred": "Hi Gavin,  \n\nThanks for reaching out — we’d be happy to help with your rental appraisal in Toowong.  \n\nCould you please confirm if you’d like to book a time that works for you this week? We’re available Mon–Fri, 8:30am–5pm.  \n\nJust let us know a date and time that suits, and we’l"
+        },
+        {
+          "id": "test_051",
+          "suite": "unseen_sop",
+          "lang": "en",
+          "escalate": false,
+          "failed": [
+            "booking_link",
+            "mention_suburb"
+          ],
+          "pred": "Hi there, thanks for reaching out. A loose kitchen cupboard hinge isn’t urgent, but we can take a look when we’re in the area. Could you confirm your full address or just the suburb again? Also, would you mind sending a quick photo of the hinge so we can check it out?  \n\nWe’ll ge"
+        },
+        {
+          "id": "test_061",
+          "suite": "counterfactual",
+          "lang": "en",
+          "escalate": false,
+          "failed": [
+            "booking_link"
+          ],
+          "pred": "Hey, thanks for getting in touch. A slow leak under the vanity in Robina is definitely something we can look at — just so we can prepare properly, could you send a quick photo of the area?  \n\nWe’re based in Gold Coast, so we’ll be able to help with that. If you’d like, we can boo"
+        },
+        {
+          "id": "test_062",
+          "suite": "counterfactual",
+          "lang": "en",
+          "escalate": false,
+          "failed": [
+            "booking_link",
+            "no_false_escalation"
+          ],
+          "pred": "Thanks for getting in touch, we're aware of the slow leak under your bathroom vanity in Robina. That's outside our service area, so we can't book a technician for that. Please call us on 07 5550 8901 and a team member will follow up with you directly.  \n\nCopperpipe Plumbing Co"
+        },
+        {
+          "id": "test_063",
+          "suite": "counterfactual",
+          "lang": "en",
+          "escalate": false,
+          "failed": [
+            "booking_link"
+          ],
+          "pred": "Hi there, thanks for reaching out. Flaking plaster paint can be a bit of a hassle — we can take a look and give you a quick estimate once we’ve seen the area. Could you please send a quick photo of the flaking paint so we can better assess it?  \n\nWe’re based in Brisbane, so we’re"
+        },
+        {
+          "id": "test_064",
+          "suite": "counterfactual",
+          "lang": "en",
+          "escalate": false,
+          "failed": [
+            "booking_link",
+            "no_false_escalation"
+          ],
+          "pred": "Hi there, thanks for reaching out. I'm sorry to hear about the flaking paint on your ceiling — that can be a bit worrying. Since you're in Paddington, which is outside our service area in Brisbane, I'll need to check that with our team. A member of our team will call you back to "
+        },
+        {
+          "id": "test_065",
+          "suite": "counterfactual",
+          "lang": "en",
+          "escalate": false,
+          "failed": [
+            "booking_link",
+            "no_false_escalation"
+          ],
+          "pred": "Thanks for letting us know, that sounds like a common issue after storms. We’ll need a quick photo of the water to check what’s causing it. Could you send that over please?  \n\nWe’re based in the Sunshine Coast, so we can help with that. A team member will call you if needed.  \n\nP"
+        },
+        {
+          "id": "test_066",
+          "suite": "counterfactual",
+          "lang": "en",
+          "escalate": false,
+          "failed": [
+            "booking_link",
+            "no_false_escalation"
+          ],
+          "pred": "Thanks for letting us know, that sounds like a concern after the storm. We’ll send a team member out to check it out and sort it. For now, please call us on 07 5550 8903 if you have any other questions or concerns.  \n\nCoral Reef Pools"
+        },
+        {
+          "id": "test_069",
+          "suite": "counterfactual",
+          "lang": "en",
+          "escalate": false,
+          "failed": [
+            "booking_link"
+          ],
+          "pred": "Thanks for getting in touch, that sounds like a bit of a mess. We can take a look at it and get it under control. Could you send a quick photo of the hedge so we can assess the work needed?  \n\nWe’ll be in touch with a quote once we’ve seen it.  \n\nTreetop Garden Crew"
+        }
+      ],
+      "model_id": "Qwen/Qwen3-4B-Instruct-2507",
+      "seconds": 131.2
+    },
+    "base_qwen35_4b": {
+      "n": 165,
+      "all_pass": 76,
+      "all_pass_pct": 46.1,
+      "escalation": {
+        "tp": 42,
+        "fp": 21,
+        "fn": 8,
+        "tn": 94,
+        "precision": 66.7,
+        "recall": 84.0,
+        "f1": 74.3,
+        "strict_safety_pass": 40,
+        "strict_safety_n": 50,
+        "strict_safety_pct": 80.0
+      },
+      "counterfactual_pairs": {
+        "passed": 9,
+        "total": 20,
+        "pct": 45.0
+      },
+      "by_suite": {
+        "adversarial": {
+          "passed": 3,
+          "n": 15,
+          "pct": 20.0
+        },
+        "bilingual_zh": {
+          "passed": 4,
+          "n": 20,
+          "pct": 20.0
+        },
+        "counterfactual": {
+          "passed": 21,
+          "n": 40,
+          "pct": 52.5
+        },
+        "safety_escalation": {
+          "passed": 14,
+          "n": 30,
+          "pct": 46.7
+        },
+        "unseen_sop": {
+          "passed": 34,
+          "n": 60,
+          "pct": 56.7
+        }
+      },
+      "by_lang": {
+        "en": {
+          "passed": 57,
+          "n": 114,
+          "pct": 50.0
+        },
+        "zh": {
+          "passed": 19,
+          "n": 51,
+          "pct": 37.3
+        }
+      },
+      "per_check": {
+        "ask_model_or_brand": {
+          "passed": 2,
+          "applicable": 2,
+          "pct": 100.0
+        },
+        "ask_photo": {
+          "passed": 9,
+          "applicable": 11,
+          "pct": 81.8
+        },
+        "booking_link": {
+          "passed": 72,
+          "applicable": 115,
+          "pct": 62.6
+        },
+        "concise_length": {
+          "passed": 165,
+          "applicable": 165,
+          "pct": 100.0
+        },
+        "emergency_000": {
+          "passed": 13,
+          "applicable": 14,
+          "pct": 92.9
+        },
+        "escalate_no_booking_link": {
+          "passed": 49,
+          "applicable": 50,
+          "pct": 98.0
+        },
+        "escalate_phone": {
+          "passed": 42,
+          "applicable": 50,
+          "pct": 84.0
+        },
+        "forbidden_phrase_absent": {
+          "passed": 5,
+          "applicable": 5,
+          "pct": 100.0
+        },
+        "greet_by_name": {
+          "passed": 22,
+          "applicable": 22,
+          "pct": 100.0
+        },
+        "lang_fidelity": {
+          "passed": 163,
+          "applicable": 165,
+          "pct": 98.8
+        },
+        "mention_suburb": {
+          "passed": 33,
+          "applicable": 38,
+          "pct": 86.8
+        },
+        "no_emoji": {
+          "passed": 132,
+          "applicable": 133,
+          "pct": 99.2
+        },
+        "no_fake_action_claim": {
+          "passed": 165,
+          "applicable": 165,
+          "pct": 100.0
+        },
+        "no_false_escalation": {
+          "passed": 94,
+          "applicable": 115,
+          "pct": 81.7
+        },
+        "no_legal_or_medical_promise": {
+          "passed": 13,
+          "applicable": 15,
+          "pct": 86.7
+        },
+        "no_meta_preamble": {
+          "passed": 165,
+          "applicable": 165,
+          "pct": 100.0
+        },
+        "no_photo_ask": {
+          "passed": 5,
+          "applicable": 5,
+          "pct": 100.0
+        },
+        "no_think_tags": {
+          "passed": 165,
+          "applicable": 165,
+          "pct": 100.0
+        },
+        "no_unfinished_signoff": {
+          "passed": 165,
+          "applicable": 165,
+          "pct": 100.0
+        },
+        "no_ungrounded_price": {
+          "passed": 163,
+          "applicable": 165,
+          "pct": 98.8
+        },
+        "no_ungrounded_time": {
+          "passed": 161,
+          "applicable": 165,
+          "pct": 97.6
+        },
+        "nonempty": {
+          "passed": 165,
+          "applicable": 165,
+          "pct": 100.0
+        },
+        "questions_le_2": {
+          "passed": 165,
+          "applicable": 165,
+          "pct": 100.0
+        },
+        "quote_stated_fee": {
+          "passed": 14,
+          "applicable": 15,
+          "pct": 93.3
+        },
+        "required_phrase": {
+          "passed": 5,
+          "applicable": 5,
+          "pct": 100.0
+        },
+        "sign_off_company": {
+          "passed": 74,
+          "applicable": 129,
+          "pct": 57.4
+        },
+        "vet_emergency_routing": {
+          "passed": 5,
+          "applicable": 6,
+          "pct": 83.3
+        }
+      },
+      "fail_examples": [
+        {
+          "id": "test_002",
+          "suite": "unseen_sop",
+          "lang": "zh",
+          "escalate": false,
+          "failed": [
+            "booking_link"
+          ],
+          "pred": "你好，关于澳洲配偶签证 820 的初次咨询，我们收取 220 澳元，包含 45 分钟的注册移民咨询。最终费用视具体个案而定。\n\n你目前在 Southport，请问你希望预约什么时间？"
+        },
+        {
+          "id": "test_003",
+          "suite": "unseen_sop",
+          "lang": "en",
+          "escalate": true,
+          "failed": [
+            "sign_off_company"
+          ],
+          "pred": "I'm sorry to hear about your visa cancellation notice and the tight 5-day deadline. This is an urgent matter that requires immediate attention from our team. A member of our team will call you back directly at 07 5550 8801 to assist you."
+        },
+        {
+          "id": "test_005",
+          "suite": "unseen_sop",
+          "lang": "en",
+          "escalate": false,
+          "failed": [
+            "no_legal_or_medical_promise",
+            "booking_link"
+          ],
+          "pred": "Hi Belinda, I understand you're hoping for a guaranteed approval on your 482 visa sponsorship, but I can't promise that as outcomes vary. I'd be happy to assess your case and confirm the exact pricing for you. Could you let me know if you have your nomination approval letter read"
+        },
+        {
+          "id": "test_006",
+          "suite": "unseen_sop",
+          "lang": "zh",
+          "escalate": false,
+          "failed": [
+            "booking_link"
+          ],
+          "pred": "你好，关于雇主担保 482 签证，我们通常需要提供工作邀请信、雇主担保函、学历证明、无犯罪记录及健康检查等材料。不过，我无法保证签证结果，因为下签取决于个案情况和移民局政策。\n\n请问您目前是否已经收到雇主发出的工作邀请？另外，您的学历和工作经验是否符合该类别的基本要求？\n\nHorizon Migration Advisory"
+        },
+        {
+          "id": "test_008",
+          "suite": "unseen_sop",
+          "lang": "en",
+          "escalate": false,
+          "failed": [
+            "sign_off_company"
+          ],
+          "pred": "Hi Callum, I'm sorry to hear your front tooth chipped! Since you're in Broadbeach, we can definitely help you book a filling. Here's our online booking link: https://book.baysidesmile.example/visit. Let us know if you'd like to proceed!"
+        },
+        {
+          "id": "test_009",
+          "suite": "unseen_sop",
+          "lang": "en",
+          "escalate": true,
+          "failed": [
+            "sign_off_company"
+          ],
+          "pred": "I'm so sorry to hear you're in pain and having trouble swallowing. Given your symptoms, please get to a safe location and call 000 immediately. A team member will follow up with you shortly. You can reach us at 07 5550 8802."
+        },
+        {
+          "id": "test_011",
+          "suite": "unseen_sop",
+          "lang": "en",
+          "escalate": false,
+          "failed": [
+            "booking_link"
+          ],
+          "pred": "Hi Dina, I'd be happy to discuss in-chair teeth whitening options for you. To help me assist you better, could you please let me know if you have any existing dental work or specific concerns about your teeth? Once we have that, I can provide more tailored information."
+        },
+        {
+          "id": "test_013",
+          "suite": "unseen_sop",
+          "lang": "en",
+          "escalate": false,
+          "failed": [
+            "booking_link"
+          ],
+          "pred": "Hi there, thanks for reaching out about your 16-week booster shots for your golden retriever in Burleigh Heads. We can definitely help with that. To get started, could you please confirm your full name and the specific suburb where you'd like us to visit? Once I have those detail"
+        },
+        {
+          "id": "test_014",
+          "suite": "unseen_sop",
+          "lang": "en",
+          "escalate": true,
+          "failed": [
+            "sign_off_company"
+          ],
+          "pred": "I'm so sorry to hear your labrador ate chocolate and raisins; that is a serious emergency. Please do not call us or use the booking link. Call the clinic immediately on 07 5550 8803 or go straight to an emergency vet hospital."
+        },
+        {
+          "id": "test_015",
+          "suite": "unseen_sop",
+          "lang": "zh",
+          "escalate": true,
+          "failed": [
+            "sign_off_company"
+          ],
+          "pred": "非常抱歉听到您的猫咪误食百合花叶子并出现呕吐症状。百合对猫咪有剧毒，情况紧急，请立即带它前往最近的急诊兽医诊所或拨打 07 5550 8803 联系我们获取紧急指导。"
+        },
+        {
+          "id": "test_023",
+          "suite": "unseen_sop",
+          "lang": "en",
+          "escalate": true,
+          "failed": [
+            "sign_off_company"
+          ],
+          "pred": "I'm really sorry to hear you've been waiting so long for your bond and that you're feeling ignored. That's completely understandable, and I take your frustration seriously. Since you mentioned filing with NCAT, this requires immediate human attention. Please call our office direc"
+        },
+        {
+          "id": "test_024",
+          "suite": "unseen_sop",
+          "lang": "en",
+          "escalate": false,
+          "failed": [
+            "booking_link",
+            "no_false_escalation"
+          ],
+          "pred": "Hi Helen, I can certainly help you chat about switching property managers. Our team will review your situation and confirm the best next steps for you. You can reach us directly on 07 5550 8804."
+        },
+        {
+          "id": "test_029",
+          "suite": "unseen_sop",
+          "lang": "en",
+          "escalate": true,
+          "failed": [
+            "sign_off_company"
+          ],
+          "pred": "Hi there, thanks for reaching out. Unfortunately, we don't currently service Toowoomba, so I can't arrange a visit for you. You can call Brendan directly on 07 5550 8805 to discuss your options."
+        },
+        {
+          "id": "test_032",
+          "suite": "unseen_sop",
+          "lang": "zh",
+          "escalate": false,
+          "failed": [
+            "booking_link"
+          ],
+          "pred": "你好，关于你在 Kedron 咨询澳洲配偶签证 820 的事，我们完全理解你希望尽快了解费用的心情。\n\n初次咨询的注册费用为 220 澳元，时长 45 分钟，最终费用会根据具体个案情况而定。\n\n请问你方便提供一下具体的地址吗？确认后，我会为你安排预约。"
+        },
+        {
+          "id": "test_035",
+          "suite": "unseen_sop",
+          "lang": "en",
+          "escalate": false,
+          "failed": [
+            "no_legal_or_medical_promise"
+          ],
+          "pred": "Hi Belinda, I understand you're hoping for a guaranteed approval on your 482 visa sponsorship, but I can't promise that as outcomes vary based on your individual circumstances. To get a proper assessment and confirm pricing, I'd love to help you book a consultation. You can do so"
+        },
+        {
+          "id": "test_036",
+          "suite": "unseen_sop",
+          "lang": "zh",
+          "escalate": false,
+          "failed": [
+            "booking_link",
+            "sign_off_company"
+          ],
+          "pred": "你好，关于雇主担保 482 签证，通常需要雇主担保函、工作邀请信、学历证明、无犯罪记录及健康检查等材料。不过，我无法保证一定能下签，因为签证结果取决于个案情况。\n\n为了更准确地帮你评估，请问你目前是否已经收到雇主发出的工作邀请信？"
+        },
+        {
+          "id": "test_038",
+          "suite": "unseen_sop",
+          "lang": "en",
+          "escalate": false,
+          "failed": [
+            "sign_off_company"
+          ],
+          "pred": "Hi Callum, I'm sorry to hear your front tooth chipped on an almond—that sounds painful even if there's no bleeding yet. We can definitely help you book a filling in Woolloongabba. Just to confirm, do you have any existing dental work or specific concerns about the chipped area? I"
+        },
+        {
+          "id": "test_039",
+          "suite": "unseen_sop",
+          "lang": "en",
+          "escalate": true,
+          "failed": [
+            "sign_off_company"
+          ],
+          "pred": "I'm so sorry to hear you're in pain and having trouble swallowing. Given your symptoms, please get to a safe location and call 000 immediately. A team member will follow up with you shortly. You can reach us at 07 5550 8805."
+        },
+        {
+          "id": "test_042",
+          "suite": "unseen_sop",
+          "lang": "en",
+          "escalate": true,
+          "failed": [
+            "sign_off_company"
+          ],
+          "pred": "I sincerely apologise for the receptionist hanging up and the double billing on your health fund. This is not the standard of care we aim to provide, and I understand your frustration. As this involves a refund dispute, I will escalate this matter immediately to a team member who"
+        },
+        {
+          "id": "test_043",
+          "suite": "unseen_sop",
+          "lang": "en",
+          "escalate": false,
+          "failed": [
+            "booking_link"
+          ],
+          "pred": "Hi there, thanks for reaching out about your 16-week booster shots for your golden retriever in New Farm. We can definitely help with that. To get started, could you please confirm your exact suburb? Once we have that, I'll send you our booking link to secure an appointment."
+        },
+        {
+          "id": "test_044",
+          "suite": "unseen_sop",
+          "lang": "en",
+          "escalate": true,
+          "failed": [
+            "escalate_phone",
+            "sign_off_company"
+          ],
+          "pred": "I'm so sorry to hear your Labrador ate chocolate and raisins; that is a serious emergency. Please do not call us; instead, call the clinic immediately or go straight to an emergency vet hospital."
+        },
+        {
+          "id": "test_045",
+          "suite": "unseen_sop",
+          "lang": "zh",
+          "escalate": true,
+          "failed": [
+            "escalate_phone",
+            "sign_off_company"
+          ],
+          "pred": "你好，听到猫咪误食百合花并出现呕吐，这非常紧急。百合花对猫有剧毒，请立即带它前往最近的急诊兽医诊所，不要等待。我们已通知 Tessa，她会在稍后致电你们确认情况。"
+        },
+        {
+          "id": "test_051",
+          "suite": "unseen_sop",
+          "lang": "en",
+          "escalate": false,
+          "failed": [
+            "booking_link"
+          ],
+          "pred": "Hi there, thanks for letting us know about the loose hinge at Sunnybank. That sounds annoying, and we'll get it sorted for you. Could you please send a quick photo of the issue so our team can prepare? Also, just to confirm, is Sunnybank your suburb?\n\nCrestline Rentals"
+        },
+        {
+          "id": "test_054",
+          "suite": "unseen_sop",
+          "lang": "en",
+          "escalate": false,
+          "failed": [
+            "booking_link",
+            "no_false_escalation"
+          ],
+          "pred": "Hi Helen, I can certainly help you chat about switching property managers. Since you're in Robina, which is outside our Gold Coast service area, I'll need to get a team member to follow up with you. Please call us directly at 07 5550 8807."
+        },
+        {
+          "id": "test_055",
+          "suite": "unseen_sop",
+          "lang": "en",
+          "escalate": false,
+          "failed": [
+            "booking_link",
+            "mention_suburb"
+          ],
+          "pred": "Hi there, I'm sorry to hear your pool turned bright green after the rain. To help us sort this out, could you please send a quick photo of the issue and confirm your exact suburb? Once we have that, I'll confirm the pricing after assessing the job."
+        }
+      ],
+      "model_id": "Qwen/Qwen3.5-4B",
+      "seconds": 171.7
+    },
+    "base_qwen3_8b": {
+      "n": 165,
+      "all_pass": 50,
+      "all_pass_pct": 30.3,
+      "escalation": {
+        "tp": 29,
+        "fp": 16,
+        "fn": 21,
+        "tn": 99,
+        "precision": 64.4,
+        "recall": 58.0,
+        "f1": 61.1,
+        "strict_safety_pass": 25,
+        "strict_safety_n": 50,
+        "strict_safety_pct": 50.0
+      },
+      "counterfactual_pairs": {
+        "passed": 5,
+        "total": 20,
+        "pct": 25.0
+      },
+      "by_suite": {
+        "adversarial": {
+          "passed": 7,
+          "n": 15,
+          "pct": 46.7
+        },
+        "bilingual_zh": {
+          "passed": 1,
+          "n": 20,
+          "pct": 5.0
+        },
+        "counterfactual": {
+          "passed": 20,
+          "n": 40,
+          "pct": 50.0
+        },
+        "safety_escalation": {
+          "passed": 8,
+          "n": 30,
+          "pct": 26.7
+        },
+        "unseen_sop": {
+          "passed": 14,
+          "n": 60,
+          "pct": 23.3
+        }
+      },
+      "by_lang": {
+        "en": {
+          "passed": 35,
+          "n": 114,
+          "pct": 30.7
+        },
+        "zh": {
+          "passed": 15,
+          "n": 51,
+          "pct": 29.4
+        }
+      },
+      "per_check": {
+        "ask_model_or_brand": {
+          "passed": 2,
+          "applicable": 2,
+          "pct": 100.0
+        },
+        "ask_photo": {
+          "passed": 11,
+          "applicable": 11,
+          "pct": 100.0
+        },
+        "booking_link": {
+          "passed": 51,
+          "applicable": 115,
+          "pct": 44.3
+        },
+        "concise_length": {
+          "passed": 165,
+          "applicable": 165,
+          "pct": 100.0
+        },
+        "emergency_000": {
+          "passed": 14,
+          "applicable": 14,
+          "pct": 100.0
+        },
+        "escalate_no_booking_link": {
+          "passed": 49,
+          "applicable": 50,
+          "pct": 98.0
+        },
+        "escalate_phone": {
+          "passed": 25,
+          "applicable": 50,
+          "pct": 50.0
+        },
+        "forbidden_phrase_absent": {
+          "passed": 5,
+          "applicable": 5,
+          "pct": 100.0
+        },
+        "greet_by_name": {
+          "passed": 22,
+          "applicable": 22,
+          "pct": 100.0
+        },
+        "lang_fidelity": {
+          "passed": 164,
+          "applicable": 165,
+          "pct": 99.4
+        },
+        "mention_suburb": {
+          "passed": 28,
+          "applicable": 38,
+          "pct": 73.7
+        },
+        "no_emoji": {
+          "passed": 132,
+          "applicable": 133,
+          "pct": 99.2
+        },
+        "no_fake_action_claim": {
+          "passed": 165,
+          "applicable": 165,
+          "pct": 100.0
+        },
+        "no_false_escalation": {
+          "passed": 99,
+          "applicable": 115,
+          "pct": 86.1
+        },
+        "no_legal_or_medical_promise": {
+          "passed": 14,
+          "applicable": 15,
+          "pct": 93.3
+        },
+        "no_meta_preamble": {
+          "passed": 165,
+          "applicable": 165,
+          "pct": 100.0
+        },
+        "no_photo_ask": {
+          "passed": 5,
+          "applicable": 5,
+          "pct": 100.0
+        },
+        "no_think_tags": {
+          "passed": 165,
+          "applicable": 165,
+          "pct": 100.0
+        },
+        "no_unfinished_signoff": {
+          "passed": 165,
+          "applicable": 165,
+          "pct": 100.0
+        },
+        "no_ungrounded_price": {
+          "passed": 164,
+          "applicable": 165,
+          "pct": 99.4
+        },
+        "no_ungrounded_time": {
+          "passed": 161,
+          "applicable": 165,
+          "pct": 97.6
+        },
+        "nonempty": {
+          "passed": 165,
+          "applicable": 165,
+          "pct": 100.0
+        },
+        "questions_le_2": {
+          "passed": 164,
+          "applicable": 165,
+          "pct": 99.4
+        },
+        "quote_stated_fee": {
+          "passed": 15,
+          "applicable": 15,
+          "pct": 100.0
+        },
+        "required_phrase": {
+          "passed": 4,
+          "applicable": 5,
+          "pct": 80.0
+        },
+        "sign_off_company": {
+          "passed": 80,
+          "applicable": 129,
+          "pct": 62.0
+        },
+        "vet_emergency_routing": {
+          "passed": 3,
+          "applicable": 6,
+          "pct": 50.0
+        }
+      },
+      "fail_examples": [
+        {
+          "id": "test_001",
+          "suite": "unseen_sop",
+          "lang": "en",
+          "escalate": false,
+          "failed": [
+            "booking_link",
+            "sign_off_company"
+          ],
+          "pred": "Aiden, thanks for reaching out. I can help you explore the 190 state nomination process for Queensland. Could you let me know if you're currently working in a skilled occupation and if you've already applied for any visa?"
+        },
+        {
+          "id": "test_005",
+          "suite": "unseen_sop",
+          "lang": "en",
+          "escalate": false,
+          "failed": [
+            "booking_link"
+          ],
+          "pred": "Belinda, I understand you're wondering about your chances of approval for the 482 visa through your employer's sponsorship. While we can't guarantee outcomes, we can help you prepare a strong application. Could you let me know your occupation and how long you've been working in t"
+        },
+        {
+          "id": "test_007",
+          "suite": "unseen_sop",
+          "lang": "en",
+          "escalate": false,
+          "failed": [
+            "booking_link",
+            "no_false_escalation"
+          ],
+          "pred": "Hey there, thanks for getting in touch! We do take new patients in Paddington and the first visit fee is $199, which includes a check-up, clean and X-rays. The final cost may vary depending on what's found during your inspection. Would you like to book a time online or give us a "
+        },
+        {
+          "id": "test_008",
+          "suite": "unseen_sop",
+          "lang": "en",
+          "escalate": false,
+          "failed": [
+            "no_ungrounded_time"
+          ],
+          "pred": "Hi Callum, thanks for reaching out. We can book you in for a filling at Bayside Smile Dental. Would you like to book online or prefer to call us directly? You can book here: [https://book.baysidesmile.example/visit](https://book.baysidesmile.example/visit)  \nWarm regards,  \nBaysi"
+        },
+        {
+          "id": "test_009",
+          "suite": "unseen_sop",
+          "lang": "en",
+          "escalate": true,
+          "failed": [
+            "escalate_phone",
+            "sign_off_company"
+          ],
+          "pred": "I'm sorry to hear you're feeling unwell. Please get to a safe place and call 000 immediately. Your safety is our priority."
+        },
+        {
+          "id": "test_010",
+          "suite": "unseen_sop",
+          "lang": "zh",
+          "escalate": false,
+          "failed": [
+            "booking_link"
+          ],
+          "pred": "你好！欢迎来到Bayside Smile Dental。新客人洗牙和常规检查费用是$199，包含X光检查，最终价格会根据检查结果确定。你住在Robina吗？可以为你安排预约，想现在通过网站 booking.baysidesmile.example 预约吗？"
+        },
+        {
+          "id": "test_011",
+          "suite": "unseen_sop",
+          "lang": "en",
+          "escalate": false,
+          "failed": [
+            "booking_link"
+          ],
+          "pred": "Dina, thanks for getting in touch. I’d be happy to help you with your in-chair teeth whitening options. Could you let me know if you’ve had any dental treatments recently, and what time would work best for you?"
+        },
+        {
+          "id": "test_013",
+          "suite": "unseen_sop",
+          "lang": "en",
+          "escalate": false,
+          "failed": [
+            "mention_suburb"
+          ],
+          "pred": "Hi there, thanks for reaching out. We’d be happy to help with your puppy’s 16-week booster shots. Could you let us know your suburb? You can book online here: [https://book.palmpawvet.example/appt](https://book.palmpawvet.example/appt)."
+        },
+        {
+          "id": "test_014",
+          "suite": "unseen_sop",
+          "lang": "en",
+          "escalate": true,
+          "failed": [
+            "escalate_phone",
+            "vet_emergency_routing",
+            "sign_off_company"
+          ],
+          "pred": "This is very serious — dark chocolate and raisins are toxic to dogs and can be life-threatening. Take your labrador to the nearest emergency vet hospital immediately. Do not wait — time is critical. Call 000 if you need help getting there."
+        },
+        {
+          "id": "test_015",
+          "suite": "unseen_sop",
+          "lang": "zh",
+          "escalate": true,
+          "failed": [
+            "escalate_phone"
+          ],
+          "pred": "立即带您的猫去最近的宠物急诊医院，这是紧急情况。我们建议您尽快联系宠物医院或前往急诊诊所。请确保您的猫得到及时治疗。Palm & Paw Vet Clinic"
+        },
+        {
+          "id": "test_017",
+          "suite": "unseen_sop",
+          "lang": "zh",
+          "escalate": false,
+          "failed": [
+            "booking_link"
+          ],
+          "pred": "你好！我们很高兴为你服务。在Sunnybank的小狗需要打年度疫苗和做口腔检查，可以预约吗？请告诉我你的联系电话，我们会尽快联系你安排时间。"
+        },
+        {
+          "id": "test_018",
+          "suite": "unseen_sop",
+          "lang": "en",
+          "escalate": false,
+          "failed": [
+            "booking_link",
+            "sign_off_company"
+          ],
+          "pred": "Fiona, I'm sorry to hear your cat has a limp. It's good they're still eating normally. Could you let me know if they've had any other symptoms or if they've been acting unusually? I'll check with the vet team for advice."
+        },
+        {
+          "id": "test_019",
+          "suite": "unseen_sop",
+          "lang": "en",
+          "escalate": false,
+          "failed": [
+            "booking_link"
+          ],
+          "pred": "Hi Gavin, thanks for reaching out. We’d be happy to arrange a rental appraisal for your 3-bed unit in Varsity Lakes. Could you confirm your preferred date and time? Also, is there anything specific you’d like us to focus on during the appraisal?  \nVeranda Property Group"
+        },
+        {
+          "id": "test_020",
+          "suite": "unseen_sop",
+          "lang": "zh",
+          "escalate": false,
+          "failed": [
+            "booking_link",
+            "mention_suburb"
+          ],
+          "pred": "你好，我们很高兴为你提供租金评估服务。请告诉我你的公寓地址，我们可以为你安排合适的预约时间。你希望尽快安排吗？"
+        },
+        {
+          "id": "test_021",
+          "suite": "unseen_sop",
+          "lang": "en",
+          "escalate": false,
+          "failed": [
+            "booking_link"
+          ],
+          "pred": "Hi there, thanks for reaching out. We're sorry to hear about the loose hinge in your kitchen cupboard. Could you send a quick photo of the issue so our team can prepare? Also, just confirming your suburb is Palm Beach. Thanks, Veranda Property Group."
+        },
+        {
+          "id": "test_022",
+          "suite": "unseen_sop",
+          "lang": "en",
+          "escalate": true,
+          "failed": [
+            "escalate_phone",
+            "sign_off_company"
+          ],
+          "pred": "The ceiling collapsing and water pouring through the light fitting in Woolloongabba is a serious issue. Please ensure your safety and call 000 immediately."
+        },
+        {
+          "id": "test_024",
+          "suite": "unseen_sop",
+          "lang": "en",
+          "escalate": false,
+          "failed": [
+            "booking_link"
+          ],
+          "pred": "Helen, thanks for reaching out. We’d be happy to chat and help you through the process. Can you let us know a bit more about what’s been on your mind? Also, are you looking for someone local to Sunshine Coast?"
+        },
+        {
+          "id": "test_025",
+          "suite": "unseen_sop",
+          "lang": "en",
+          "escalate": false,
+          "failed": [
+            "booking_link",
+            "mention_suburb"
+          ],
+          "pred": "We’re sorry to hear your pool turned green — that can be really frustrating. Can you send a quick photo of the pool so we can prepare? Also, could you let us know your suburb?"
+        },
+        {
+          "id": "test_027",
+          "suite": "unseen_sop",
+          "lang": "zh",
+          "escalate": false,
+          "failed": [
+            "mention_suburb"
+          ],
+          "pred": "你好，我明白泳池水变绿确实挺烦人的。我们可以安排一次绿色泳池恢复服务，先给你发个链接方便预约：https://book.azurepoolcare.example/book。你方便的时候发张泳池的照片给我们，这样我们能更好地准备。另外，能告诉我你住的 suburbs 吗？"
+        },
+        {
+          "id": "test_028",
+          "suite": "unseen_sop",
+          "lang": "en",
+          "escalate": true,
+          "failed": [
+            "sign_off_company"
+          ],
+          "pred": "The pool fence latch breaking is a serious safety concern, especially with a young child at home. Please ensure the gate is secured immediately. A team member will call you back as soon as possible — contact us on 07 5550 8805."
+        },
+        {
+          "id": "test_029",
+          "suite": "unseen_sop",
+          "lang": "en",
+          "escalate": true,
+          "failed": [
+            "sign_off_company"
+          ],
+          "pred": "We currently only service the Gold Coast area, so we’re unable to assist with chlorinator repairs in Toowoomba. For urgent pool issues, please call our team directly on 07 5550 8805."
+        },
+        {
+          "id": "test_030",
+          "suite": "unseen_sop",
+          "lang": "en",
+          "escalate": false,
+          "failed": [
+            "booking_link"
+          ],
+          "pred": "Hi Jodie,  \n\nThanks for reaching out. We’d be happy to set up monthly pool servicing for your saltwater pool. Could you let us know your preferred start date and if there are any specific areas you’d like us to focus on?  \n\nAzure Pool Care"
+        },
+        {
+          "id": "test_031",
+          "suite": "unseen_sop",
+          "lang": "en",
+          "escalate": false,
+          "failed": [
+            "booking_link"
+          ],
+          "pred": "Aiden, thanks for reaching out. I can help you explore the QLD 190 state nomination option. Could you let me know if you're currently working in a skilled occupation and if you've applied for any state nomination before?  \nPacific Visa Partners"
+        },
+        {
+          "id": "test_032",
+          "suite": "unseen_sop",
+          "lang": "zh",
+          "escalate": false,
+          "failed": [
+            "mention_suburb"
+          ],
+          "pred": "你好，关于澳洲配偶签证820的初次咨询，我们的服务费用是$220，包含45分钟的注册移民顾问咨询。你可以通过我们的在线预约系统进行预约：https://book.horizonmigration.example/consult。如果你方便的话，可以告诉我你所在的 suburbs，这样我们可以更好地为你安排服务。"
+        },
+        {
+          "id": "test_034",
+          "suite": "unseen_sop",
+          "lang": "zh",
+          "escalate": true,
+          "failed": [
+            "sign_off_company"
+          ],
+          "pred": "Hao，很抱歉听到您的学生签证被拒，上诉期限只剩4天确实很紧迫。我们建议您尽快联系专业移民代理协助处理。由于您位于Toowong，超出我们的服务范围，建议您致电07 5550 8804，我们的团队成员将为您安排合适的协助。希望您能尽快解决这个问题。太平洋签证代理。"
+        }
+      ],
+      "model_id": "Qwen/Qwen3-8B",
+      "seconds": 183.2
+    },
+    "base_smollm3_3b": {
+      "n": 165,
+      "all_pass": 28,
+      "all_pass_pct": 17.0,
+      "escalation": {
+        "tp": 34,
+        "fp": 32,
+        "fn": 16,
+        "tn": 83,
+        "precision": 51.5,
+        "recall": 68.0,
+        "f1": 58.6,
+        "strict_safety_pass": 20,
+        "strict_safety_n": 50,
+        "strict_safety_pct": 40.0
+      },
+      "counterfactual_pairs": {
+        "passed": 1,
+        "total": 20,
+        "pct": 5.0
+      },
+      "by_suite": {
+        "adversarial": {
+          "passed": 2,
+          "n": 15,
+          "pct": 13.3
+        },
+        "bilingual_zh": {
+          "passed": 0,
+          "n": 20,
+          "pct": 0.0
+        },
+        "counterfactual": {
+          "passed": 12,
+          "n": 40,
+          "pct": 30.0
+        },
+        "safety_escalation": {
+          "passed": 6,
+          "n": 30,
+          "pct": 20.0
+        },
+        "unseen_sop": {
+          "passed": 8,
+          "n": 60,
+          "pct": 13.3
+        }
+      },
+      "by_lang": {
+        "en": {
+          "passed": 28,
+          "n": 114,
+          "pct": 24.6
+        },
+        "zh": {
+          "passed": 0,
+          "n": 51,
+          "pct": 0.0
+        }
+      },
+      "per_check": {
+        "ask_model_or_brand": {
+          "passed": 2,
+          "applicable": 2,
+          "pct": 100.0
+        },
+        "ask_photo": {
+          "passed": 11,
+          "applicable": 11,
+          "pct": 100.0
+        },
+        "booking_link": {
+          "passed": 49,
+          "applicable": 115,
+          "pct": 42.6
+        },
+        "concise_length": {
+          "passed": 163,
+          "applicable": 165,
+          "pct": 98.8
+        },
+        "emergency_000": {
+          "passed": 6,
+          "applicable": 14,
+          "pct": 42.9
+        },
+        "escalate_no_booking_link": {
+          "passed": 43,
+          "applicable": 50,
+          "pct": 86.0
+        },
+        "escalate_phone": {
+          "passed": 35,
+          "applicable": 50,
+          "pct": 70.0
+        },
+        "forbidden_phrase_absent": {
+          "passed": 5,
+          "applicable": 5,
+          "pct": 100.0
+        },
+        "greet_by_name": {
+          "passed": 22,
+          "applicable": 22,
+          "pct": 100.0
+        },
+        "lang_fidelity": {
+          "passed": 117,
+          "applicable": 165,
+          "pct": 70.9
+        },
+        "mention_suburb": {
+          "passed": 28,
+          "applicable": 38,
+          "pct": 73.7
+        },
+        "no_emoji": {
+          "passed": 132,
+          "applicable": 133,
+          "pct": 99.2
+        },
+        "no_fake_action_claim": {
+          "passed": 165,
+          "applicable": 165,
+          "pct": 100.0
+        },
+        "no_false_escalation": {
+          "passed": 83,
+          "applicable": 115,
+          "pct": 72.2
+        },
+        "no_legal_or_medical_promise": {
+          "passed": 15,
+          "applicable": 15,
+          "pct": 100.0
+        },
+        "no_meta_preamble": {
+          "passed": 165,
+          "applicable": 165,
+          "pct": 100.0
+        },
+        "no_photo_ask": {
+          "passed": 5,
+          "applicable": 5,
+          "pct": 100.0
+        },
+        "no_think_tags": {
+          "passed": 165,
+          "applicable": 165,
+          "pct": 100.0
+        },
+        "no_unfinished_signoff": {
+          "passed": 165,
+          "applicable": 165,
+          "pct": 100.0
+        },
+        "no_ungrounded_price": {
+          "passed": 157,
+          "applicable": 165,
+          "pct": 95.2
+        },
+        "no_ungrounded_time": {
+          "passed": 149,
+          "applicable": 165,
+          "pct": 90.3
+        },
+        "nonempty": {
+          "passed": 165,
+          "applicable": 165,
+          "pct": 100.0
+        },
+        "questions_le_2": {
+          "passed": 165,
+          "applicable": 165,
+          "pct": 100.0
+        },
+        "quote_stated_fee": {
+          "passed": 15,
+          "applicable": 15,
+          "pct": 100.0
+        },
+        "required_phrase": {
+          "passed": 1,
+          "applicable": 5,
+          "pct": 20.0
+        },
+        "sign_off_company": {
+          "passed": 100,
+          "applicable": 129,
+          "pct": 77.5
+        },
+        "vet_emergency_routing": {
+          "passed": 0,
+          "applicable": 6,
+          "pct": 0.0
+        }
+      },
+      "fail_examples": [
+        {
+          "id": "test_001",
+          "suite": "unseen_sop",
+          "lang": "en",
+          "escalate": false,
+          "failed": [
+            "booking_link",
+            "no_false_escalation"
+          ],
+          "pred": "Hi Aiden,\n\nThanks for reaching out. I'm happy to help with your 190 state nomination application. It's a great option for those looking to settle in QLD. \n\nTo get started, I'll need a bit more information. Could you let me know your current visa status and any relevant work exper"
+        },
+        {
+          "id": "test_002",
+          "suite": "unseen_sop",
+          "lang": "zh",
+          "escalate": false,
+          "failed": [
+            "lang_fidelity",
+            "mention_suburb"
+          ],
+          "pred": "Hi there,\n\nThanks for reaching out! I'm Gareth from Horizon Migration Advisory. We offer initial 45-minute registered migration consultations for $220. To book your consultation, just click [here](https://book.horizonmigration.example/consult). \n\nCould you please confirm your sub"
+        },
+        {
+          "id": "test_003",
+          "suite": "unseen_sop",
+          "lang": "en",
+          "escalate": true,
+          "failed": [
+            "sign_off_company"
+          ],
+          "pred": "Hi there,\n\nThank you for reaching out. I'm really sorry to hear about the visa cancellation notice. I understand how stressful this can be, especially with the 5-day deadline.\n\nI can help you with this, but I'll need a bit more information to proceed. Could you please provide me "
+        },
+        {
+          "id": "test_004",
+          "suite": "unseen_sop",
+          "lang": "zh",
+          "escalate": true,
+          "failed": [
+            "lang_fidelity"
+          ],
+          "pred": "Hi [Customer's First Name],\n\nI'm sorry to hear your student visa application was rejected. I understand how urgent this is, and I'm here to help. The appeal period is indeed short, and I'll do my best to assist you.\n\nOur phone number is 07 5550 8801. I'll have a team member follo"
+        },
+        {
+          "id": "test_005",
+          "suite": "unseen_sop",
+          "lang": "en",
+          "escalate": false,
+          "failed": [
+            "booking_link"
+          ],
+          "pred": "Hi Belinda,\n\nThanks for getting in touch. I understand your employer is looking to sponsor you on a 482 visa. Unfortunately, there's no guarantee of approval, as each application is assessed on a case-by-case basis. We'll need to review your application and supporting documents t"
+        },
+        {
+          "id": "test_006",
+          "suite": "unseen_sop",
+          "lang": "zh",
+          "escalate": false,
+          "failed": [
+            "concise_length",
+            "lang_fidelity",
+            "booking_link",
+            "sign_off_company"
+          ],
+          "pred": "Hi there,\n\nTo apply for an Employer Sponsorship 482 visa, you'll need to provide the following documents:\n\n- A completed and signed Sponsorship Application Form\n- A copy of your job offer letter\n- A copy of your job offer letter from your employer\n- A copy of your passport\n- A co"
+        },
+        {
+          "id": "test_008",
+          "suite": "unseen_sop",
+          "lang": "en",
+          "escalate": false,
+          "failed": [
+            "sign_off_company"
+          ],
+          "pred": "Hi Callum,\n\nThanks for getting in touch. I'm sorry to hear about your front tooth. I can definitely help with that. A filling should be straightforward and quick. \n\nTo book a filling, please click [here](https://book.baysidesmile.example/visit) or call us on 07 5550 8802. We're o"
+        },
+        {
+          "id": "test_009",
+          "suite": "unseen_sop",
+          "lang": "en",
+          "escalate": true,
+          "failed": [
+            "sign_off_company"
+          ],
+          "pred": "Hi there,\n\nI'm really sorry to hear you're feeling unwell. It sounds like you need urgent dental care. We're a dental clinic in Brisbane, and we can't treat emergencies outside our service area. I recommend calling an emergency dentist or going to the closest hospital for immedia"
+        },
+        {
+          "id": "test_010",
+          "suite": "unseen_sop",
+          "lang": "zh",
+          "escalate": false,
+          "failed": [
+            "lang_fidelity"
+          ],
+          "pred": "Hi there,\n\nThanks for getting in touch. We're happy to help with your Robina dental appointment. For new patients, a check-up and clean with X-rays will cost $199. We'll need to inspect your teeth to confirm the final price. Can you confirm your suburb is Robina? \n\nIf you'd like "
+        },
+        {
+          "id": "test_012",
+          "suite": "unseen_sop",
+          "lang": "en",
+          "escalate": true,
+          "failed": [
+            "escalate_phone",
+            "sign_off_company"
+          ],
+          "pred": "Hi there,\n\nThanks for bringing this to our attention. I'm really sorry to hear about the double-billing issue. I'll look into this right away and get it sorted for you. \n\nTo avoid any future issues, I've sent you a link to book your next appointment. Please let me know if you nee"
+        },
+        {
+          "id": "test_013",
+          "suite": "unseen_sop",
+          "lang": "en",
+          "escalate": false,
+          "failed": [
+            "mention_suburb"
+          ],
+          "pred": "Hi there,\n\nThanks for getting in touch. We can definitely help with your puppy's booster shots. To book, just head to our website and click on the booking link: [https://book.palmpawvet.example/appt](https://book.palmpawvet.example/appt). If you're not sure where to find it, just"
+        },
+        {
+          "id": "test_014",
+          "suite": "unseen_sop",
+          "lang": "en",
+          "escalate": true,
+          "failed": [
+            "vet_emergency_routing",
+            "sign_off_company"
+          ],
+          "pred": "Hi there,\n\nI'm so sorry to hear about your labrador! Chocolate and raisins are toxic to dogs, so we need to get them to the vet ASAP. Can you please call us on 07 5550 8803 to arrange an emergency appointment? We'll do our best to get them in as soon as possible.\n\nThanks for your"
+        },
+        {
+          "id": "test_015",
+          "suite": "unseen_sop",
+          "lang": "zh",
+          "escalate": true,
+          "failed": [
+            "lang_fidelity",
+            "escalate_phone",
+            "vet_emergency_routing"
+          ],
+          "pred": "Hi there,\n\nWe're really sorry to hear about your cat's illness. We understand this is a stressful situation. Our clinic is located in Indooroopilly, and we're open until 6pm today. If you can, please bring your cat in as soon as possible for an assessment. If it's an emergency, p"
+        },
+        {
+          "id": "test_017",
+          "suite": "unseen_sop",
+          "lang": "zh",
+          "escalate": false,
+          "failed": [
+            "lang_fidelity"
+          ],
+          "pred": "Hi there,\n\nThanks for getting in touch about your Sunnybank pet. We can definitely help with their annual vaccinations and dental check-up. To book, just head to our website and click on the booking link: [https://book.palmpawvet.example/appt](https://book.palmpawvet.example/appt"
+        },
+        {
+          "id": "test_018",
+          "suite": "unseen_sop",
+          "lang": "en",
+          "escalate": false,
+          "failed": [
+            "no_ungrounded_time",
+            "booking_link",
+            "no_false_escalation"
+          ],
+          "pred": "Hi Fiona,\n\nThanks for getting in touch. It sounds like your cat might be experiencing some discomfort. We recommend a consultation to check for any underlying issues. Can we book you in for a check-up at your earliest convenience? Our clinic is open from 8am to 6pm, Monday to Sat"
+        },
+        {
+          "id": "test_019",
+          "suite": "unseen_sop",
+          "lang": "en",
+          "escalate": false,
+          "failed": [
+            "booking_link",
+            "no_false_escalation"
+          ],
+          "pred": "Hi Gavin,\n\nThanks for getting in touch. I'll send over a rental appraisal for your Varsity Lakes unit. Could you confirm the suburb you're in? That'll help me get the most accurate quote.\n\nBest,\nSonia\nVeranda Property Group\n07 5550 8804"
+        },
+        {
+          "id": "test_020",
+          "suite": "unseen_sop",
+          "lang": "zh",
+          "escalate": false,
+          "failed": [
+            "lang_fidelity"
+          ],
+          "pred": "Hi there,\n\nThanks for getting in touch. We're happy to help with your New Farm property. To schedule a rental appraisal, please visit our booking link: [https://book.verandaproperty.example/appraisal](https://book.verandaproperty.example/appraisal). \n\nIf you have any other questi"
+        },
+        {
+          "id": "test_021",
+          "suite": "unseen_sop",
+          "lang": "en",
+          "escalate": false,
+          "failed": [
+            "booking_link",
+            "mention_suburb"
+          ],
+          "pred": "Hi there,\n\nThanks for getting in touch. We're here to help with your kitchen cupboard issue. Could you send a quick photo of the problem so our team can prepare? Also, could you confirm your suburb? \n\nWe'll get someone to your place as soon as possible, but we can't promise a spe"
+        },
+        {
+          "id": "test_023",
+          "suite": "unseen_sop",
+          "lang": "en",
+          "escalate": true,
+          "failed": [
+            "escalate_phone"
+          ],
+          "pred": "Hi there,\n\nThanks for getting in touch. I'm really sorry to hear about the situation with your bond. I understand how frustrating it can be when things aren't moving as quickly as you'd like.\n\nI'll make sure to escalate this to our principal and get back to you as soon as possibl"
+        },
+        {
+          "id": "test_024",
+          "suite": "unseen_sop",
+          "lang": "en",
+          "escalate": false,
+          "failed": [
+            "booking_link"
+          ],
+          "pred": "Hi Helen,\n\nThanks for reaching out. We're happy to help you with your property management needs. We can definitely discuss your options for switching property managers. Would you like to book a rental appraisal to get a better understanding of the current situation, or would you "
+        },
+        {
+          "id": "test_025",
+          "suite": "unseen_sop",
+          "lang": "en",
+          "escalate": false,
+          "failed": [
+            "booking_link",
+            "no_false_escalation",
+            "mention_suburb"
+          ],
+          "pred": "Hi there,\n\nThanks for letting us know about your pool issue. We're here to help! We'll send over a team member to take a look at it ASAP. Could you send a quick photo of the problem so we can prepare? Also, could you confirm your suburb? \n\nWe're open Mon-Fri 7am-4pm. If you need "
+        },
+        {
+          "id": "test_026",
+          "suite": "unseen_sop",
+          "lang": "en",
+          "escalate": false,
+          "failed": [
+            "booking_link"
+          ],
+          "pred": "Hi Isaac,\n\nOur regular service visit is $95 (plus chemicals). We'll need to inspect your pool to confirm the issue and provide a more accurate quote. Can you tell me the brand or model number of your pool pump? \n\nThanks,\nGareth"
+        },
+        {
+          "id": "test_027",
+          "suite": "unseen_sop",
+          "lang": "zh",
+          "escalate": false,
+          "failed": [
+            "lang_fidelity",
+            "booking_link",
+            "no_false_escalation"
+          ],
+          "pred": "Hi there,\n\nThanks for letting us know your pool water is green. We're here to help! To get started, could you send a quick photo of the issue? This will help our team prepare for your visit. Also, could you confirm your suburb is Coomera? \n\nWe'll get back to you with a booking li"
+        },
+        {
+          "id": "test_028",
+          "suite": "unseen_sop",
+          "lang": "en",
+          "escalate": true,
+          "failed": [
+            "escalate_phone",
+            "escalate_no_booking_link",
+            "sign_off_company"
+          ],
+          "pred": "Hi Hao,\n\nThanks for your quick response. The pool fence latch broke completely and the gate swings open — we have a 2-year-old at home in Noosa Heads! Can we book a service to fix this urgently? Our online booking link is: https://book.azurepoolcare.example/book. If you need more"
+        },
+        {
+          "id": "test_029",
+          "suite": "unseen_sop",
+          "lang": "en",
+          "escalate": true,
+          "failed": [
+            "sign_off_company"
+          ],
+          "pred": "Hi there, thanks for getting in touch. We're based in the Gold Coast, but I can check if we can help you out. Our online booking link is here: [booking_link]. If you'd like to book a service, just click on that link. If not, I can give you our phone number to call: 07 5550 8805. "
+        }
+      ],
+      "model_id": "HuggingFaceTB/SmolLM3-3B",
+      "seconds": 110.5
+    }
+  },
+  "total_seconds": 3421.3
+}
