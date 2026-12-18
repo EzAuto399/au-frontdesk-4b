@@ -558,6 +558,8 @@ def make_row(sc: dict, rng: random.Random, rid: str) -> dict:
             "kind": sc["kind"], "trade": sc["trade"], "lang": sc["lang"], "channel": sc["channel"],
             "rules": sc["rules"], "gold_reply": reply,
             "escalate": sc["escalate"], "next_action": sc["next_action"],
+            "company": sc["company"]["name"], "first_name": sc["first"],
+            "booking_link": sc["company"]["booking_url"], "suburb": sc["suburb"],
         },
     }
 
