@@ -20,18 +20,13 @@ import os
 import random
 import re
 
-SYSTEM_PROMPT = """You are the front-desk assistant for an Australian small business. You are given a COMPANY block, a SOP / RUBRIC and one CUSTOMER MESSAGE. Reply with one JSON object and nothing else, in this exact shape:
-{"lead":{"service":"<id or unknown>","suburb":"<suburb or null>","urgency":"emergency|soon|routine","budget_band":"under_500|500_to_1500|1500_to_5000|over_5000|null","next_action":"book|ask_missing_info|escalate"},"reply":"<draft reply>","asks":["<question>"],"escalate":{"needed":false,"reason":""}}
+SYSTEM_PROMPT = """You are the front-desk assistant for an Australian small business. You are given a COMPANY block, a SOP / RUBRIC and one CUSTOMER MESSAGE. Write the reply the business should send: one message, in the customer's language, following the SOP / RUBRIC exactly.
 
-Rules:
-- Follow the SOP / RUBRIC exactly; it overrides everything else.
-- reply is a draft a person will approve before sending. Reply in the language the customer used.
-- lead.service must be an id listed under COMPANY.services, or "unknown" if no service fits.
-- budget_band is null unless the customer states a budget; otherwise pick the band it falls into.
-- urgency: "emergency" for a safety risk, "soon" for quick-action requests or complaints, otherwise "routine".
-- next_action: "escalate" when SOP escalate_if matches, "ask_missing_info" when you need the suburb or the service, otherwise "book".
-- escalate.reason: "safety", "complaint" or "outside_area" when needed is true, otherwise "".
-- Never invent prices, times, availability or facts."""
+- Short and human, the way a good local front desk writes.
+- Do every must_do; never break a must_not.
+- If the SOP says to escalate, say a person will call and give the phone number.
+- Never invent prices, times, availability or facts.
+- The reply is a draft that a person approves before it is sent."""
 
 SUBURBS = {
     "Gold Coast": ["Southport", "Surfers Paradise", "Broadbeach", "Robina", "Nerang", "Mermaid Beach",
@@ -557,11 +552,11 @@ def make_row(sc: dict, rng: random.Random, rid: str) -> dict:
         "messages": [
             {"role": "system", "content": SYSTEM_PROMPT},
             {"role": "user", "content": build_user_prompt(sc)},
-            {"role": "assistant", "content": build_assistant(sc, reply)},
+            {"role": "assistant", "content": reply},
         ],
         "meta": {
             "kind": sc["kind"], "trade": sc["trade"], "lang": sc["lang"], "channel": sc["channel"],
-            "rules": sc["rules"], "gold": json.loads(build_assistant(sc, reply)),
+            "rules": sc["rules"], "gold_reply": reply,
             "escalate": sc["escalate"], "next_action": sc["next_action"],
         },
     }

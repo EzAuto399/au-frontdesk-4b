@@ -1,0 +1,21 @@
+{
+  "_comment": "One of these per business = the plug. Fill it in, nothing is retrained.",
+  "name": "Bright Spark Electrical",
+  "trade": "electrician",
+  "services": ["switchboard", "safety", "ev_charger", "ceiling_fan"],
+  "service_area": "Gold Coast",
+  "booking_link": "https://book.brightspark.example/start",
+  "phone": "07 5550 0142",
+  "hours": "Mon-Fri 7am-5pm",
+  "owner": "Dana",
+  "sop": {
+    "must_do": ["booking_link", "sign_off_company"],
+    "must_not": ["no_price", "no_specific_time"],
+    "escalate_if": [
+      "the message describes a safety emergency (smoke, burning smell, sparking, gas, flooding or similar)",
+      "the customer complains or threatens legal action",
+      "the job is outside the service area"
+    ],
+    "tone": "warm and brief"
+  }
+}

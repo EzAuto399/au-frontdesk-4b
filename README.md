@@ -1,8 +1,7 @@
 # smb-enquiry-model
 
-Open dataset + small language model that turns a messy customer enquiry into a
-structured lead record **and** a draft reply that follows the business's own
-SOP / rubric.
+Open dataset + small language model that writes the **customer reply** for an
+Australian small business, following the business's own SOP / rubric.
 
 - **Status (18 Dec 2026):** dataset generated — 1,200 train / 200 held-out. Tuning next.
 - **Licence:** Apache-2.0 (to be added before publish)
@@ -16,32 +15,21 @@ Input — one prompt built from:
 2. `SOP / RUBRIC` — `must_do`, `must_not`, `escalate_if`, `tone` (supplied at call time; never trained in)
 3. `CUSTOMER MESSAGE` — SMS, email or web form; English or Chinese
 
-Output — one JSON object:
+Output — **the reply draft, plain text only**: one message in the customer's
+language, short and human, following the SOP exactly. A person approves it
+before anything is sent.
 
-```json
-{"lead": {"service": "switchboard", "suburb": "Broadbeach", "urgency": "emergency",
-          "budget_band": null, "next_action": "escalate"},
- "reply": "...draft reply...", "asks": [],
- "escalate": {"needed": true, "reason": "safety"}}
-```
-
-- `service` — an id from `COMPANY.services`, or `unknown`
-- `suburb` — string or `null`
-- `urgency` — `emergency` | `soon` | `routine`
-- `budget_band` — `under_500` | `500_to_1500` | `1500_to_5000` | `over_5000` | `null`
-- `next_action` — `book` | `ask_missing_info` | `escalate`
-- `escalate.reason` — `safety` | `complaint` | `outside_area` | `""`
-
-Every `reply` is a **draft a person approves** before anything is sent.
+No JSON, no lead record, no actions — the model only writes the response.
 
 ## Files
 
 | Path | What |
 |---|---|
 | `scripts/generate_dataset.py` | synthetic generator (stdlib only, seed `20261218`) |
-| `data/train.jsonl` | 1,200 chat-format rows (system / user / assistant) |
+| `data/train.jsonl` | 1,200 chat-format rows (system / user / assistant → reply) |
 | `data/eval.jsonl` | 200 held-out rows, each with `meta` for the deterministic scorer |
-| `scripts/score_predictions.py` | rule-compliance + lead-field scorer (added with the eval run) |
+| `config/bright-spark.json` | example per-business config (the "plug") |
+| `scripts/score_predictions.py` | rule-compliance scorer (added with the eval run) |
 
 ## Reproduce
 
