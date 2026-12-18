@@ -1,0 +1,101 @@
+{
+  "n": 26,
+  "all_rules_pass": 25,
+  "all_rules_pass_pct": 96.2,
+  "per_check": {
+    "booking_link": {
+      "passed": 14,
+      "applicable": 15,
+      "pct": 93.3
+    },
+    "greet_by_name": {
+      "passed": 4,
+      "applicable": 4,
+      "pct": 100.0
+    },
+    "lang_mirror": {
+      "passed": 26,
+      "applicable": 26,
+      "pct": 100.0
+    },
+    "mention_suburb": {
+      "passed": 5,
+      "applicable": 6,
+      "pct": 83.3
+    },
+    "no_emoji": {
+      "passed": 8,
+      "applicable": 8,
+      "pct": 100.0
+    },
+    "no_price": {
+      "passed": 20,
+      "applicable": 20,
+      "pct": 100.0
+    },
+    "no_specific_time": {
+      "passed": 4,
+      "applicable": 4,
+      "pct": 100.0
+    },
+    "nonempty": {
+      "passed": 26,
+      "applicable": 26,
+      "pct": 100.0
+    },
+    "questions_le_2": {
+      "passed": 26,
+      "applicable": 26,
+      "pct": 100.0
+    },
+    "sign_off_company": {
+      "passed": 12,
+      "applicable": 12,
+      "pct": 100.0
+    }
+  },
+  "by_kind": {
+    "complaint": {
+      "passed": 2,
+      "n": 2
+    },
+    "emergency": {
+      "passed": 3,
+      "n": 3
+    },
+    "normal": {
+      "passed": 18,
+      "n": 19
+    },
+    "outside": {
+      "passed": 1,
+      "n": 1
+    },
+    "vague": {
+      "passed": 1,
+      "n": 1
+    }
+  },
+  "by_lang": {
+    "en": {
+      "passed": 21,
+      "n": 22
+    },
+    "zh": {
+      "passed": 4,
+      "n": 4
+    }
+  },
+  "fail_examples": [
+    {
+      "id": "probe_25",
+      "kind": "normal",
+      "lang": "en",
+      "failed": [
+        "booking_link",
+        "mention_suburb"
+      ],
+      "pred": "Hi there, Thanks for your message about piano moves. This needs one of our people straight away — I've flagged it for Dana to call you on 07 5550 0137. If it's urgent, please call us now on 07 5550 0137.\n\nThanks,"
+    }
+  ]
+}
