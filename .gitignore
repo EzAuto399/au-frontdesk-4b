@@ -9,3 +9,24 @@ report_base_probes.json
 release/
 __pycache__/
 *.pyc
+# Large model artifacts (publish to Hugging Face, never Git)
+out/v3/gguf/
+out/v3/sft_lora/
+out/v3/grpo_lora/
+out/v3/sft_merged/
+out/v3/final_merged/
+# Internal agent/draft/old launch files (keep locally, out of public repo)
+out/v2/v22/CHIEF_COORDINATION.md
+docs/v0.3-launch-spec.md
+docs/v02-roadmap-widget.html
+docs/ref-linkedin-banner.jpg
+docs/LAUNCH-POST.md
+docs/LAUNCH-POST-v0.2.md
+docs/LAUNCH-POST-v0.3.md
+docs/release-hero.html
+docs/release-hero.png
+docs/release-hero-v0.2.html
+docs/release-hero-v0.2.png
+docs/featured-card-v0.2.html
+docs/featured-card-v0.2.png
+.DS_Store

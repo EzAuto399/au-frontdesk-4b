@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>AU Front Desk 4B v0.3 — LinkedIn Featured Card</title>
+<style>
+@font-face{font-family:"Outfit";src:url("file:///Users/yoda/projects/yoda-lai-stellar-portfolio/public/fonts/outfit-latin.woff2") format("woff2");font-weight:400 700;font-display:block}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{
+  width:1344px;
+  height:756px;
+  overflow:hidden;
+  position:relative;
+  background:#EDE4C8;
+  -webkit-font-smoothing:antialiased;
+}
+.bg{
+  position:absolute;
+  inset:0;
+  width:1344px;
+  height:756px;
+  object-fit:cover;
+  object-position:center;
+  display:block;
+}
+.wash{
+  position:absolute;
+  inset:0;
+  background:linear-gradient(
+    90deg,
+    rgba(243,235,208,0.94) 0%,
+    rgba(242,233,204,0.86) 26%,
+    rgba(240,231,199,0.54) 39%,
+    rgba(240,231,199,0.0) 52%
+  );
+}
+.copy{
+  position:absolute;
+  left:48px;
+  top:50%;
+  transform:translateY(-50%);
+  width:490px;
+  z-index:2;
+}
+h1{
+  font-family:"Bodoni 72","Didot","Baskerville",Georgia,serif;
+  font-weight:700;
+  font-size:112px;
+  line-height:0.96;
+  letter-spacing:-0.025em;
+  color:#221509;
+}
+.sub{
+  margin-top:22px;
+  font-family:"Outfit",-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;
+  font-weight:600;
+  font-size:28px;
+  line-height:1.28;
+  letter-spacing:-0.005em;
+  color:#322010;
+}
+.au{margin-right:0.06em}
+</style>
+</head>
+<body>
+  <img class="bg" src="mascot-painting.png" alt="Classical painting of Athena's owl perched on an Ionic column beside an olive branch and wax-sealed scroll on a sunlit terrace">
+  <div class="wash" aria-hidden="true"></div>
+  <div class="copy">
+    <h1><span class="au">AU</span> Front<br>Desk 4B</h1>
+    <p class="sub">Local AI reply drafts · v0.3</p>
+  </div>
+</body>
+</html>

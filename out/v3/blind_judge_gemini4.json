@@ -1,0 +1,24 @@
+{
+  "judge_model": "gemini-4-argon",
+  "n_rows": 60,
+  "comparisons": {
+    "base_qwen3_4b": {
+      "wins": 42,
+      "ties": 8,
+      "losses": 10,
+      "win_rate_excl_ties": 80.8
+    },
+    "base_qwen35_4b": {
+      "wins": 35,
+      "ties": 5,
+      "losses": 20,
+      "win_rate_excl_ties": 63.6
+    },
+    "base_qwen3_8b": {
+      "wins": 45,
+      "ties": 7,
+      "losses": 8,
+      "win_rate_excl_ties": 84.9
+    }
+  }
+}

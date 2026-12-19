@@ -1,0 +1,12 @@
+AU Front Desk 4B
+Copyright 2026 Yodalai Studio (https://yodalai.xyz · https://github.com/EzAuto399/au-frontdesk-4b)
+
+This product includes open-weights model adaptations, synthetic Australian SMB
+front-desk datasets, evaluation verifiers, and serving tools developed by
+Yodalai Studio.
+
+Base model: Qwen/Qwen3-4B-Instruct-2507 (Apache-2.0, Alibaba Cloud / Qwen Team).
+
+Under Section 4(d) of the Apache License, Version 2.0, any redistribution of
+these weights, GGUF conversions, or derivative works must retain this NOTICE
+file in readable form.
